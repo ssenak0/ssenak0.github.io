@@ -7,298 +7,373 @@
 <meta name="description" content="Sena Köseoğlu, bilgisayar mühendisi. Mobil uygulamalar, web ürünleri ve yapay zekâ projeleri.">
 <meta property="og:title" content="Sena Köseoğlu — Bilgisayar Mühendisi">
 <meta property="og:description" content="Mobil uygulamalar, web ürünleri ve yapay zekâ projeleri.">
-<meta name="theme-color" content="#f2eee6">
+<meta name="theme-color" content="#c9d6ee">
 <link rel="icon" type="image/png" href="assets/duck-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f2eee6;--tint:#e7e1d3;--ink:#191714;--mute:#6b665d;--rule:#cdc6b6;--acc:#d7401b;--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--sans:"Geist",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--w:1180px;--pad:clamp(18px,4vw,40px)}
+:root{--ink:#111318;--mute:#7b87a6;--soft:#eef1f8;--card:#fff;--r:28px;--font:"Inter Tight","Helvetica Neue",Arial,system-ui,sans-serif;--pad:clamp(14px,2.4vw,28px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{font:400 18px/1.35 var(--font);letter-spacing:-.015em;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;
+background:
+ radial-gradient(55% 45% at 12% 18%,#b3c5ea 0%,rgba(179,197,234,0) 70%),
+ radial-gradient(45% 50% at 85% 8%,#eef3fc 0%,rgba(238,243,252,0) 70%),
+ radial-gradient(60% 55% at 75% 92%,#dce5f6 0%,rgba(220,229,246,0) 70%),
+ radial-gradient(50% 50% at 10% 88%,#bccbe9 0%,rgba(188,203,233,0) 70%),
+ #cbd7ee;background-attachment:fixed}
 a{color:inherit}
+button{font:inherit;color:inherit;letter-spacing:inherit}
 img{display:block;max-width:100%}
-::selection{background:var(--acc);color:#fff}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.wrap{max-width:var(--w);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-.mono{font:500 .76rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:99}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:3px;border-radius:12px}
+.skip{position:absolute;left:-999px;top:8px;background:#111;color:#fff;padding:8px 14px;z-index:99;border-radius:10px}
 .skip:focus{left:8px}
 
-.mast{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--ink)}
-.mast .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
-.brand{font:400 1.55rem/1 var(--serif);text-decoration:none;white-space:nowrap}
-.mast nav{display:flex;gap:clamp(12px,2.6vw,30px)}
-.mast nav a{font:500 .76rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:10px 0;color:var(--ink)}
-.mast nav a:hover{color:var(--acc)}
-@media(max-width:430px){.mast nav{gap:12px}.mast nav a{font-size:.68rem;letter-spacing:.04em}.brand{font-size:1.3rem}}
-@media(max-width:380px){.mast nav{gap:10px}.mast nav a{font-size:.62rem;letter-spacing:.02em}.brand{font-size:1.15rem}}
-@media(max-width:340px){.mast nav a:nth-child(2){display:none}}
-.work>*{min-width:0}
+/* üst çubuk */
+.bar{position:fixed;z-index:20;top:var(--pad);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.pill{background:#fff;border-radius:18px;display:flex;align-items:center;gap:4px;padding:6px;box-shadow:0 1px 0 rgba(17,19,24,.04)}
+.logo{font-weight:600;font-size:1.35rem;padding:6px 14px 6px 12px;text-decoration:none;letter-spacing:-.04em}
+.pill a.n{display:flex;align-items:baseline;gap:5px;padding:9px 14px;border-radius:12px;text-decoration:none;font-size:1.02rem;transition:background .15s}
+.pill a.n sup{font-size:.62rem;vertical-align:baseline;position:relative;top:-.45em}
+.pill a.n:hover{background:#f3f5fa}
+.pill a.n.on{background:#eceff6}
+.right{display:flex;gap:8px;align-items:center}
+.chip{background:#fff;border-radius:14px;padding:12px 18px;font-size:1.02rem;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;background:#36b259;box-shadow:0 0 0 0 rgba(54,178,89,.5);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(54,178,89,0)}100%{box-shadow:0 0 0 0 rgba(54,178,89,0)}}
+.cta{background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;text-decoration:none;display:flex;gap:10px;align-items:center;white-space:nowrap;font-size:1.02rem}
+.cta:hover{background:#2a2f3b}
+@media(max-width:1080px){.chip.date{display:none}}
+@media(max-width:860px){.chip.open{display:none}}
+@media(max-width:560px){
+ .pill a.n sup{display:none}.pill a.n{padding:9px 9px;font-size:.92rem}.logo{padding:6px 8px;font-size:1.2rem}
+ .cta{padding:11px 13px;font-size:.92rem}.cta svg{display:none}
+}
+@media(max-width:400px){.pill a.n{padding:9px 6px;font-size:.84rem}.logo{display:none}}
+@media(max-width:350px){.right{display:none}}
 
-.hero{padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
-.hero .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--rule)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
-.hero h1{font:400 clamp(3.1rem,10.4vw,9rem)/.93 var(--serif);letter-spacing:-.02em;margin:clamp(26px,5vw,56px) 0 clamp(30px,5vw,56px);max-width:15ch}
-.hero h1 em{color:var(--acc)}
-.hero .cols{display:grid;grid-template-columns:5fr 4fr;gap:clamp(28px,6vw,90px);align-items:start}
-.hero p.in{font-size:1.2rem;max-width:34ch}
-.toc{border-top:1px solid var(--ink)}
-.toc a{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;align-items:baseline}
-.toc a b{font:400 1.35rem/1.2 var(--serif)}
-.toc a:hover b{color:var(--acc)}
-@media(max-width:760px){.hero .cols{grid-template-columns:1fr}}
+section{position:relative}
+.sec{min-height:100svh;padding:clamp(96px,12vw,120px) var(--pad) 70px}
+.two{font-weight:500}
+.two span{color:var(--mute)}
 
-.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-top:1px solid var(--ink);margin-top:clamp(36px,6vw,72px)}
-.sh h2{font:500 clamp(.85rem,2vw,1rem)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+/* ana sayfa */
+.home{display:grid;place-items:center;overflow:hidden}
+.center{text-align:center;max-width:540px}
+.bubble{display:inline-block;background:#fff;padding:13px 24px;border-radius:26px;position:relative;margin-bottom:16px;font-size:1.15rem}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:0 0 6px 0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.duck{width:156px;margin:6px auto 22px;mix-blend-mode:multiply;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.intro{font-size:1.35rem;line-height:1.22;color:#5870a8;font-weight:500}
+.tiles{position:absolute;inset:0}
+.tile{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:6px;will-change:transform}
+.tile .ic{width:92px;height:92px;border-radius:24px;display:grid;place-items:center;color:#fff;font-weight:600;font-size:2rem;letter-spacing:-.04em;box-shadow:0 10px 24px rgba(40,60,110,.16);transition:transform .25s cubic-bezier(.2,.9,.3,1.4);animation:fl 6s ease-in-out infinite}
+.tile:hover .ic,.tile:focus-visible .ic{transform:scale(1.1) rotate(-4deg)}
+.tile span.l{font-size:1.1rem}
+@keyframes fl{50%{translate:0 -9px}}
+.t1{left:7%;top:22%}.t2{left:16%;top:55%}.t3{left:5%;top:72%}
+.t4{right:24%;top:15%}.t5{right:6%;top:44%}.t6{right:13%;top:74%}
+.t2 .ic{animation-delay:-1.5s}.t3 .ic{animation-delay:-3s}.t4 .ic{animation-delay:-2s}.t5 .ic{animation-delay:-4s}.t6 .ic{animation-delay:-.7s}
+.foot{position:absolute;left:var(--pad);right:var(--pad);bottom:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#6c7fae;font-size:1rem;z-index:3}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+@media(max-width:1180px){
+ .home{display:flex;flex-direction:column;padding-bottom:60px}
+ .center{margin:0 auto;order:1}
+ .foot{order:3}
+ .tiles{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;max-width:520px;width:100%;margin:34px auto 0;order:2}
+ .tile{position:static}
+ .tile .ic{animation:none}
+}
+@media(max-width:560px){.tile .ic{width:78px;height:78px;font-size:1.7rem;border-radius:21px}.tile span.l{font-size:.98rem;text-align:center}.foot{position:static;margin-top:34px}}
 
-.work{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,5vw,72px);padding:clamp(30px,5vw,60px) 0;border-top:1px solid var(--rule)}
-.work:first-of-type{border-top:0}
-.work.flip{grid-template-columns:8fr 4fr}
-.work.flip .txt{order:2}
-.txt .no{display:block;margin-bottom:14px}
-.txt h3{font:400 clamp(2.4rem,5vw,4rem)/.98 var(--serif);letter-spacing:-.015em}
-.txt p.one{margin-top:14px;font-size:1.05rem;max-width:32ch}
-.txt dl{margin-top:22px;border-top:1px solid var(--ink)}
-.txt dl div{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:.93rem}
-.txt dt{font:500 .72rem/1.7 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
-.txt dd{margin:0}
-.lnk{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px}
-.lnk a{font-weight:500;text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:1px}
-.lnk a:hover{background:var(--acc);color:#fff}
-.vis{background:var(--tint)}
-.vis.phones{display:flex;gap:clamp(8px,2vw,22px);justify-content:center;align-items:flex-end;padding:clamp(24px,4vw,48px) clamp(14px,3vw,40px) 0}
-.vis.phones img{width:30%;max-width:230px;border:1px solid var(--ink);border-bottom:0}
-.vis img.fit{width:100%}
-.vis img.mult{mix-blend-mode:multiply}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
-.stats div{padding:14px 10px 0 0}
-.stats b{display:block;font:400 clamp(1.5rem,4.4vw,3.4rem)/1 var(--serif);letter-spacing:-.02em;font-weight:400}
-.stats span{display:block;font:500 .7rem/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-top:4px}
-@media(max-width:860px){.work,.work.flip{grid-template-columns:1fr}.work.flip .txt{order:0}}
+/* hakkımda */
+.about{display:flex;flex-direction:column;align-items:center}
+.big{font-size:clamp(1.7rem,3.8vw,3rem);line-height:1.08;text-align:center;max-width:22em;letter-spacing:-.03em;margin-top:clamp(8px,3vw,40px)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px;width:100%;margin-top:clamp(34px,6vw,64px)}
+.box{background:#fff;border-radius:var(--r);padding:26px 26px 14px}
+.box h3{font-size:1rem;font-weight:500;color:var(--mute);margin-bottom:10px}
+.row{padding:12px 0;border-top:1px solid #eceff5}
+.row b{font-weight:500;display:block}
+.row small{display:block;color:#6a7592;font-size:.95rem;line-height:1.3}
+.row i{font-style:normal;color:var(--mute);font-size:.9rem}
+.row a{text-decoration:underline;text-decoration-color:#b8c4e0;text-underline-offset:3px}
+.how{max-width:1080px;width:100%;margin-top:14px;background:var(--ink);color:#fff;border-radius:var(--r);padding:26px;display:grid;grid-template-columns:1.1fr 3fr;gap:22px}
+.how h3{font-size:1.5rem;font-weight:500;line-height:1.1}
+.how h3 span{color:#8e9ab8}
+.how ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.how li{counter-increment:s;font-size:1rem;color:#c9d0e2;line-height:1.3}
+.how li b{display:block;color:#fff;font-weight:500;font-size:1.1rem;margin-bottom:4px}
+.how li b::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#fff;color:var(--ink);font-size:.8rem;margin-right:8px}
+.stack{max-width:1080px;margin-top:18px;text-align:center;color:#5f719e;font-size:.98rem;line-height:1.6}
+@media(max-width:900px){.cards3{grid-template-columns:1fr}.how{grid-template-columns:1fr}.how ol{grid-template-columns:1fr}}
 
-.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,40px) clamp(14px,2.4vw,32px);margin-top:26px}
-.arch .ph{aspect-ratio:4/3;background:var(--tint);border:1px solid var(--rule);overflow:hidden}
-.arch .ph img{width:100%;height:100%;object-fit:cover}
-.arch figcaption{padding-top:10px}
-.arch figcaption b{display:block;font:400 1.5rem/1.1 var(--serif)}
-.arch figcaption span{display:block;margin-top:4px}
-@media(max-width:860px){.arch{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.arch{grid-template-columns:1fr}}
-.erp{margin-top:26px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.erp b{font:400 1.5rem/1.1 var(--serif)}
+/* işler */
+.works h2{font-size:clamp(1.7rem,3.8vw,3rem);line-height:1.08;text-align:center;letter-spacing:-.03em;margin:clamp(8px,3vw,32px) auto clamp(34px,6vw,64px);max-width:16em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 16px;max-width:1500px;margin:0 auto}
+.card{display:block;text-align:left;background:none;border:0;padding:0;cursor:pointer;text-decoration:none;color:inherit}
+.cover{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--c,#fff);isolation:isolate}
+.cover>img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cover.fit>img{object-fit:contain;padding:6%}
+.cover.mul>img{mix-blend-mode:multiply}
+.card:hover .cover>img,.card:focus-visible .cover>img{transform:scale(1.035)}
+.go{position:absolute;right:16px;bottom:16px;width:48px;height:48px;border-radius:14px;background:rgba(17,19,24,.82);color:#fff;display:grid;place-items:center;opacity:0;transform:translateY(6px);transition:.25s}
+.card:hover .go,.card:focus-visible .go{opacity:1;transform:none}
+@media(hover:none){.go{opacity:1;transform:none}}
+.card h3{font-size:1.5rem;font-weight:500;margin-top:14px;line-height:1.15}
+.card p{color:var(--mute);font-size:1.35rem;line-height:1.2}
+.phones{position:absolute;inset:0;display:flex;gap:3%;justify-content:center;align-items:flex-end;padding:9% 5% 0}
+.phones img{width:32%;border-radius:12px 12px 0 0;border:1px solid rgba(255,255,255,.18);border-bottom:0}
+.phones img:nth-child(2){transform:translateY(-6%)}
+.tcover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10%;color:#fff;font-size:clamp(3rem,7vw,5.5rem);font-weight:600;letter-spacing:-.05em;line-height:.95}
+.tcover small{display:block;font-size:1.05rem;font-weight:500;letter-spacing:-.01em;margin-top:12px;opacity:.8}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr;gap:28px}.card p{font-size:1.15rem}}
 
-.lead-in{max-width:46ch;margin:22px 0}
-.shop{columns:2;column-gap:clamp(22px,5vw,72px);border-top:1px solid var(--ink)}
-.shop a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;break-inside:avoid;font:400 1.35rem/1.2 var(--serif)}
-.shop a span{font:500 .8rem/1.9 var(--mono);color:var(--mute)}
-.shop a:hover{color:var(--acc)}
-@media(max-width:640px){.shop{columns:1}}
+/* iletişim */
+.contact{display:flex;flex-direction:column;align-items:center}
+.contact h2{font-size:clamp(1.5rem,3vw,2.2rem);text-align:center;line-height:1.1;font-weight:500;margin:clamp(8px,3vw,30px) 0 clamp(22px,4vw,40px)}
+.msg{background:#fff;border-radius:34px;width:min(100%,640px);padding:0 0 22px;overflow:hidden}
+.msg header{text-align:center;padding:18px 0 12px;border-bottom:1px solid #e6e8ee;font-size:.92rem}
+.msg header img{width:56px;height:56px;border-radius:50%;margin:0 auto 4px;background:#f1effa;object-fit:cover}
+.msg .time{text-align:center;color:#8a8f9b;font-size:.88rem;margin:18px 0 14px}
+.msg .b{max-width:78%;padding:11px 17px;border-radius:22px;margin:0 22px 6px;font-size:1.12rem;line-height:1.28;width:fit-content}
+.msg .in{background:#e9e9ee}
+.msg .out{background:#2f7cf6;color:#fff;margin-left:auto}
+.msg .out a{font-weight:500;word-break:break-all}
+.msg a{text-underline-offset:3px}
+.msg .links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.contact .fine{margin-top:22px;color:#6c7fae;font-size:1rem;text-align:center}
+@media(max-width:560px){.msg .b{max-width:88%;font-size:1.02rem}}
 
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--ink);padding-top:22px;margin-top:22px}
-.how .n{font:400 3.4rem/1 var(--serif);color:var(--acc)}
-.how h3{font:400 1.7rem/1.1 var(--serif);margin:6px 0 8px}
-.how p{color:#3b372f;font-size:.98rem;max-width:30ch}
-.site{margin-top:34px;padding-top:14px;border-top:1px solid var(--rule);display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
-.site p{font-size:.98rem;max-width:64ch}
-@media(max-width:760px){.how{grid-template-columns:1fr}}
-
-.about{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,6vw,90px);margin-top:26px}
-.about .big{font:400 clamp(1.7rem,3.4vw,2.5rem)/1.12 var(--serif);letter-spacing:-.01em}
-.about .big em{color:var(--acc)}
-.ledger{border-top:1px solid var(--ink)}
-.ledger h3{font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:22px 0 8px}
-.ledger .r{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--rule)}
-.ledger .r b{font-weight:600}
-.ledger .r span{font:500 .78rem/1.8 var(--mono);color:var(--mute);text-align:right}
-.ledger .r p{grid-column:1/-1;color:#4a463e;font-size:.93rem}
-.ledger a{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
-.stack{margin-top:30px;font:500 .78rem/1.9 var(--mono);color:var(--mute);letter-spacing:.03em}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
-
-.contact{padding-bottom:clamp(36px,6vw,64px)}
-.contact .mail{display:inline-block;font:400 clamp(1.9rem,7.6vw,6.4rem)/1 var(--serif);letter-spacing:-.02em;text-decoration:none;border-bottom:3px solid var(--acc);padding-bottom:6px;word-break:break-all}
-.contact .mail:hover{color:var(--acc)}
-.contact .soc{display:flex;flex-wrap:wrap;gap:8px 28px}
-.contact .soc a{font:500 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--ink)}
-.contact .soc a:hover{color:var(--acc);border-color:var(--acc)}
-footer{border-top:1px solid var(--ink);padding:16px 0 30px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* proje penceresi */
+dialog{border:0;padding:0;border-radius:30px;width:min(760px,calc(100vw - 20px));max-height:calc(100svh - 20px);background:#fff;color:var(--ink);overflow:auto;margin:auto}
+dialog::backdrop{background:rgba(28,38,68,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.dh{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 18px 12px 28px;z-index:2}
+.dh h3{font-size:1.7rem;font-weight:500;line-height:1.1}
+.dh span.k{display:block;color:var(--mute);font-size:1.05rem}
+.x{flex:none;width:46px;height:46px;border-radius:14px;border:0;background:#eef1f7;cursor:pointer;display:grid;place-items:center}
+.x:hover{background:#e1e6f1}
+.dbody{padding:4px 28px 30px}
+.dm{border-radius:22px;overflow:hidden;background:var(--c,#eef1f8);position:relative}
+.dm img.full{width:100%;display:block}
+.dm.ph{display:flex;gap:3%;justify-content:center;align-items:flex-end;padding:30px 7% 0}
+.dm.ph img{width:30%;border-radius:12px 12px 0 0;border:1px solid rgba(255,255,255,.18);border-bottom:0}
+.dtxt{font-size:1.2rem;line-height:1.3;margin-top:20px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.facts div{background:#f3f5fa;border-radius:18px;padding:14px 16px}
+.facts b{display:block;font-size:1.9rem;font-weight:500;letter-spacing:-.04em;line-height:1}
+.facts span{display:block;color:var(--mute);font-size:.95rem;margin-top:6px;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{background:#eef1f7;border-radius:12px;padding:7px 13px;font-size:.98rem}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.dl a{background:var(--ink);color:#fff;text-decoration:none;border-radius:14px;padding:12px 18px;display:flex;gap:8px;align-items:center}
+.dl a:hover{background:#2a2f3b}
+.dl a.alt{background:#eef1f7;color:var(--ink)}
+.dl a.alt:hover{background:#e1e6f1}
+.mini{list-style:none;padding:0;margin-top:16px}
+.mini a{display:flex;justify-content:space-between;gap:10px;padding:12px 2px;border-top:1px solid #eceff5;text-decoration:none;font-size:1.15rem}
+.mini a:hover{background:#f6f8fc}
+.mini a span{color:var(--mute)}
+@media(max-width:560px){.dh{padding:14px 12px 8px 18px}.dh h3{font-size:1.4rem}.dbody{padding:4px 18px 24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.duck,.tile .ic,.dot{animation:none}dialog[open]{animation:none}.cover>img{transition:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#isler">İçeriğe geç</a>
+<a class="skip" href="#works">İçeriğe geç</a>
 
-<header class="mast"><div class="wrap">
-  <a class="brand" href="#top">Sena Köseoğlu</a>
-  <nav aria-label="Menü">
-    <a href="#isler">İşler</a><a href="#arsiv">Arşiv</a><a href="#hakkimda">Hakkımda</a><a href="#iletisim">İletişim</a>
+<div class="bar">
+  <nav class="pill" aria-label="Menü">
+    <a class="logo" href="#home" aria-label="Sena Köseoğlu, ana sayfa">sk.</a>
+    <a class="n on" href="#home"><sup>1</sup>Ana sayfa</a>
+    <a class="n" href="#about"><sup>2</sup>Hakkımda</a>
+    <a class="n" href="#works"><sup>3</sup>İşler</a>
+    <a class="n" href="#contact"><sup>4</sup>İletişim</a>
   </nav>
-</div></header>
+  <div class="right">
+    <div class="chip date" id="clock" aria-hidden="true"></div>
+    <div class="chip open"><i class="dot"></i>Yeni fırsatlara açığım</div>
+    <a class="cta" href="mailto:sena250817@gmail.com">İletişime geç <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+  </div>
+</div>
 
 <main>
-<div class="wrap hero" id="top">
-  <div class="meta"><span class="mono">Portfolyo · 2026</span><span class="mono"><i class="dot"></i>İş arıyorum · Kocaeli</span></div>
-  <h1>Düşündüğüm şeyleri <em>çalışan ürüne</em> çeviriyorum.</h1>
-  <div class="cols">
-    <p class="in">Bilgisayar mühendisiyim. Mobil uygulama, web ve yapay zekâ üzerine çalışıyorum. Fikirden yayına kadar her adımı kendim yürütüyorum.</p>
-    <nav class="toc" aria-label="İçindekiler">
-      <a href="#dbh"><span class="mono">01</span><b>DBH Vocab</b><span class="mono">Mobil + Web</span></a>
-      <a href="#tarif"><span class="mono">02</span><b>Tarif Dolabı</b><span class="mono">Yapay zekâ</span></a>
-      <a href="#advent"><span class="mono">03</span><b>Advent Takvimi</b><span class="mono">Web · PWA</span></a>
-      <a href="#arsiv"><span class="mono">04</span><b>Arşiv</b><span class="mono">Diğer işler</span></a>
-    </nav>
+<section class="sec home" id="home">
+  <div class="tiles" id="tiles">
+    <button class="tile t1" data-p="dbh" data-d="22"><span class="ic" style="background:#5b3df5">D</span><span class="l">DBH Vocab</span></button>
+    <button class="tile t2" data-p="araba" data-d="14"><span class="ic" style="background:#f0713a">S</span><span class="l">Araba Simülatörü</span></button>
+    <button class="tile t3" data-p="hastane" data-d="30"><span class="ic" style="background:#1f9d94">H</span><span class="l">Hastane Sistemi</span></button>
+    <button class="tile t4" data-p="tarif" data-d="18"><span class="ic" style="background:#2fb36b">T</span><span class="l">Tarif Dolabı</span></button>
+    <button class="tile t5" data-p="advent" data-d="26"><span class="ic" style="background:#d6384f">25</span><span class="l">Advent Takvimi</span></button>
+    <button class="tile t6" data-p="borsa" data-d="12"><span class="ic" style="background:#23305c">B</span><span class="l">Borsa Ayrıştırıcı</span></button>
   </div>
-</div>
 
-<div class="wrap" id="isler">
-  <div class="sh"><h2>Seçilmiş işler</h2><span class="mono">01 — 03</span></div>
-
-  <article class="work" id="dbh">
-    <div class="txt">
-      <span class="no mono">01 · Mobil + Web</span>
-      <h3>DBH Vocab</h3>
-      <p class="one">YDS ve YÖKDİL öğrencileri için kelime uygulaması.</p>
-      <dl>
-        <div><dt>Rol</dt><dd>Uygulama, panel ve sunucu, tek başıma</dd></div>
-        <div><dt>Yığın</dt><dd>Laravel, TypeScript, Capacitor, Filament</dd></div>
-        <div><dt>Durum</dt><dd>Web canlı · Android kapalı testte · iOS yolda</dd></div>
-      </dl>
-      <div class="lnk"><a href="https://app.dilciburakhoca.com" target="_blank" rel="noopener">Web sürümü ↗</a></div>
-    </div>
-    <div>
-      <div class="vis phones">
-        <img src="assets/dbh-learn.jpg" alt="DBH Vocab öğrenme ekranı" loading="lazy">
-        <img src="assets/dbh-leaderboard.jpg" alt="DBH Vocab haftalık lig ekranı" loading="lazy">
-        <img src="assets/dbh-quests.jpg" alt="DBH Vocab günlük görevler ekranı" loading="lazy">
-      </div>
-      <div class="stats">
-        <div><b>46</b><span>API uç noktası</span></div>
-        <div><b>50</b><span>Test dosyası</span></div>
-        <div><b>12</b><span>Test kullanıcısı</span></div>
-      </div>
-    </div>
-  </article>
-
-  <article class="work flip" id="tarif">
-    <div>
-      <div class="vis"><img class="fit mult" src="assets/p-tarif_dolabi_phone.jpg" alt="Tarif Dolabı uygulama ekranları" loading="lazy"></div>
-      <div class="stats">
-        <div><b>%92,0</b><span>mAP · nesne tespiti</span></div>
-        <div><b>%98,69</b><span>Doğruluk · tazelik</span></div>
-        <div><b>17.160</b><span>Veri seti görüntüsü</span></div>
-      </div>
-    </div>
-    <div class="txt">
-      <span class="no mono">02 · Yapay zekâ · Bitirme projesi</span>
-      <h3>Tarif Dolabı</h3>
-      <p class="one">Buzdolabının fotoğrafından malzemeyi tanıyıp tarif öneren uygulama.</p>
-      <dl>
-        <div><dt>Modeller</dt><dd>YOLOv8 + EfficientNetB0</dd></div>
-        <div><dt>Tarif</dt><dd>Gemini API, JSON çıktılı</dd></div>
-        <div><dt>Arayüz</dt><dd>Flutter</dd></div>
-      </dl>
-    </div>
-  </article>
-
-  <article class="work" id="advent">
-    <div class="txt">
-      <span class="no mono">03 · Web · PWA</span>
-      <h3>Advent Takvimi</h3>
-      <p class="one">1–25 Aralık için her gün yeni kapı açan interaktif takvim.</p>
-      <dl>
-        <div><dt>Yığın</dt><dd>Laravel API, TypeScript, Tailwind</dd></div>
-        <div><dt>Kalite</dt><dd>WCAG 2.1 AA testleri</dd></div>
-      </dl>
-      <div class="lnk"><a href="#atolye">Takvimden çıkan mini projeler ↓</a></div>
-    </div>
-    <div>
-      <div class="vis"><img class="fit" src="assets/h/tum-hediyeler.jpg" alt="Advent takvimi hediye kapısı" loading="lazy"></div>
-    </div>
-  </article>
-</div>
-
-<div class="wrap" id="arsiv">
-  <div class="sh"><h2>Arşiv</h2><span class="mono">Önceki işler</span></div>
-  <div class="arch">
-    <figure><div class="ph"><img src="assets/p-mitrona_project_pc.jpg" alt="Borsa paket ayrıştırıcı" loading="lazy"></div><figcaption><b>Borsa Paket Ayrıştırıcı</b><span class="mono">C++ · Libpcap · Wireshark</span></figcaption></figure>
-    <figure><div class="ph"><img src="assets/p-araba_simulator_phone.jpg" alt="Araba simülatörü" loading="lazy"></div><figcaption><b>Araba Simülatörü</b><span class="mono">Swift · YOLOv8</span></figcaption></figure>
-    <figure><div class="ph"><img src="assets/p-hastane_sistemi_pc.jpg" alt="Hastane randevu sistemi" loading="lazy"></div><figcaption><b>Hastane Randevu Sistemi</b><span class="mono">ASP.NET · C#</span></figcaption></figure>
-    <figure><div class="ph"><img src="assets/p-hayvan_tahmin_pc.jpg" alt="Hayvan tahmin sistemi" loading="lazy"></div><figcaption><b>Hayvan Tahmin Sistemi</b><span class="mono">Python</span></figcaption></figure>
-    <figure><div class="ph"><img src="assets/p-bilet_sistem_pc.jpg" alt="Bilet satış sistemi" loading="lazy"></div><figcaption><b>Bilet Satış Sistemi</b><span class="mono">Java</span></figcaption></figure>
-    <figure><div class="ph"><img src="assets/p-hazine_avi.jpg" alt="Hazine avı oyunu" loading="lazy"></div><figcaption><b>Hazine Avı</b><span class="mono">C# · Windows Forms</span></figcaption></figure>
+  <div class="center">
+    <div class="bubble">hoş geldin!</div>
+    <img class="duck" src="assets/duck-logo.png" alt="Sena'nın ördek logosu">
+    <p class="intro">Merhaba, ben Sena. Düşündüğüm şeyleri çalışan ürüne çeviren bir bilgisayar mühendisiyim. Kocaeli'deyim.</p>
   </div>
-  <div class="erp"><b>ERP Projesi</b><span class="mono">Java eğitimi · Spring Boot · Vue</span></div>
-</div>
 
-<div class="wrap" id="atolye">
-  <div class="sh"><h2>Advent'ten çıkanlar</h2><span class="mono">Mini projeler</span></div>
-  <p class="lead-in">Takvimin içinde yaptığım küçük oyunlar ve araçlar. Hepsi tarayıcıda açılıyor.</p>
-  <div class="shop">
-    <a href="https://claude.ai/artifact/397hXoMKaSLSXjpQBSZwRZ" target="_blank" rel="noopener">Advent Hediyeleri, hepsi bir arada <span>↗</span></a>
-    <a href="https://claude.ai/artifact/JZFZpbqvum63SUYWDMV5QQ" target="_blank" rel="noopener">Pomodoro Kafe <span>↗</span></a>
-    <a href="https://claude.ai/artifact/15LoUfwFUwMecxG2BY2dkz" target="_blank" rel="noopener">Klavye Kedisi <span>↗</span></a>
-    <a href="https://claude.ai/artifact/P7UAGQ89uV6QDs37y4YsHV" target="_blank" rel="noopener">Gece Yarısı Yolu <span>↗</span></a>
-    <a href="https://claude.ai/artifact/VfetFdjo88fQEmCTDyTrEo" target="_blank" rel="noopener">Charm Bileziğini Tasarla <span>↗</span></a>
-    <a href="https://claude.ai/artifact/QN38p9tDo4Fh6gbLhjPhLi" target="_blank" rel="noopener">Harflerden Noel Ağacın <span>↗</span></a>
-    <a href="https://claude.ai/artifact/5WPdk5ErHRiXfeMcqtxc4b" target="_blank" rel="noopener">Kıpır Kıpır <span>↗</span></a>
-    <a href="https://claude.ai/artifact/7BxKrQh1qa4YQwvrXycRSY" target="_blank" rel="noopener">2027 Planlayıcı <span>↗</span></a>
-    <a href="https://claude.ai/artifact/DEdc8Pp9YZuXRUEKeczC4g" target="_blank" rel="noopener">Yılbaşı Soru Kartları <span>↗</span></a>
-    <a href="https://claude.ai/artifact/4TiPeXJXeBeNQH5pP3572v" target="_blank" rel="noopener">Yüzünü Noel Figürüne Koy <span>↗</span></a>
-    <a href="https://claude.ai/artifact/35G77KEfSpu3xRuxWFfdiK" target="_blank" rel="noopener">Kar Küremi <span>↗</span></a>
-    <a href="https://claude.ai/artifact/EeYwNVxskzVN9zsUpSk2AK" target="_blank" rel="noopener">Kartını Aç <span>↗</span></a>
-    <a href="https://claude.ai/artifact/ED57W87GQL7HRvve6B7HTv" target="_blank" rel="noopener">Sevdiğine Advent <span>↗</span></a>
+  <div class="foot">
+    <span>© 2026 Sena Köseoğlu</span>
+    <nav aria-label="Bağlantılar"><a href="https://www.linkedin.com/in/ssenak0" rel="noopener">LinkedIn</a><a href="https://github.com/ssenak0" rel="noopener">GitHub</a><a href="https://medium.com/@ssenak0" rel="noopener">Medium</a><a href="https://www.instagram.com/senacode0" rel="noopener">Instagram</a><a href="mailto:sena250817@gmail.com">E-posta</a></nav>
   </div>
-</div>
+</section>
 
-<div class="wrap" id="nasil">
-  <div class="sh"><h2>Nasıl çalışıyorum</h2><span class="mono">Yapay zekâ ajanlarıyla</span></div>
+<section class="sec about" id="about">
+  <p class="big two">Kocaeli Üniversitesi Bilgisayar Mühendisliği mezunuyum. <span>Mobil, web ve yapay zekâ projeleri geliştiriyorum. Düşündüğüm şeyleri mühendislikle birleştirip insanlara sunuyorum.</span></p>
+
+  <div class="cards3">
+    <div class="box"><h3>Deneyim</h3>
+      <div class="row"><b>DigiNova Bilişim</b><small>Yapay zekâ ve bilgisayarlı görü stajyeri</small><i>Tem – Eyl 2026</i></div>
+      <div class="row"><b>Mitrona Elektronik</b><small>Borsa verisi için C++ paket ayrıştırıcı</small><i>Tem – Ağu 2025</i></div>
+      <div class="row"><b>Catch Soft</b><small>Spring Boot ve Vue ile ERP, e-fatura entegrasyonu</small><i>Oca 2024 – Ağu 2025</i></div>
+    </div>
+    <div class="box"><h3>Eğitim</h3>
+      <div class="row"><b>Kocaeli Üniversitesi</b><small>Bilgisayar Mühendisliği, lisans</small><i>2022 – 2026</i></div>
+      <div class="row"><b>BTK Akademi</b><small>İleri Seviye Java Eğitimi</small><i>2026</i></div>
+      <div class="row"><b>ALES</b><small>Sayısal puan 77,90</small><i>2026</i></div>
+    </div>
+    <div class="box"><h3>Diğer</h3>
+      <div class="row"><b>Huawei Student Developers</b><small>Kocaeli. Sosyal medya ekip lideri ve teknik ekip üyesi</small></div>
+      <div class="row"><b>Taekwondo Milli Sporcusu</b></div>
+      <div class="row"><b><a href="https://medium.com/@ssenak0/what-if-your-object-tracker-could-tell-you-how-far-it-drifted-77b281a67354" rel="noopener">Medium yazısı</a></b><small>What If Your Object Tracker Could Tell You How Far It Drifted?</small><i>Ağu 2026</i></div>
+    </div>
+  </div>
+
   <div class="how">
-    <div><span class="n">1</span><h3>Önce kural</h3><p>Her projede AGENTS.md var. Ajan bu sınırların içinde yazar.</p></div>
-    <div><span class="n">2</span><h3>Testler hakem</h3><p>Kurallar belgede kalmaz, teste dönüşür. Ajan çiğnerse kırmızı yanar.</p></div>
-    <div><span class="n">3</span><h3>Karar bende</h3><p>Commit, yeni paket ve güvenlik kararlarını ben veririm.</p></div>
+    <h3>Yapay zekâ ajanlarıyla <span>çalışıyorum.</span></h3>
+    <ol>
+      <li><b>Önce kural</b>Her projede AGENTS.md var. Ajan bu sınırların içinde yazar.</li>
+      <li><b>Testler hakem</b>Kurallar belgede kalmaz, teste dönüşür. Ajan çiğnerse kırmızı yanar.</li>
+      <li><b>Karar bende</b>Commit, yeni paket ve güvenlik kararlarını ben veririm.</li>
+    </ol>
   </div>
-  <div class="site"><span class="mono">Bu site</span><p>Aynı yöntemle yapıldı: tek HTML dosyası, framework ve build adımı yok, GitHub Pages'te yayında.</p></div>
-</div>
+  <p class="stack">PHP/Laravel · Java/Spring Boot · TypeScript · Vue · Python · PyTorch · OpenCV · C++ · Capacitor · Flutter · Swift · MySQL · PostgreSQL · Redis · Docker · Claude Code · MCP</p>
+</section>
 
-<div class="wrap" id="hakkimda">
-  <div class="sh"><h2>Hakkımda</h2><span class="mono">Kocaeli, Türkiye</span></div>
-  <div class="about">
-    <div>
-      <p class="big">Kocaeli Üniversitesi Bilgisayar Mühendisliği mezunuyum. Düşündüğüm şeyleri mühendislikle birleştirip <em>gerçeğe dokunduruyorum.</em></p>
-      <p class="stack">PHP/Laravel · Java/Spring Boot · TypeScript · Vue · Python · PyTorch · OpenCV · C++ · Capacitor · Flutter · Swift · MySQL · PostgreSQL · Redis · Docker · Claude Code · MCP</p>
-    </div>
-    <div class="ledger">
-      <h3>Deneyim</h3>
-      <div class="r"><b>DigiNova Bilişim</b><span>Tem – Eyl 2026</span><p>Yapay zekâ ve bilgisayarlı görü stajyeri</p></div>
-      <div class="r"><b>Mitrona Elektronik</b><span>Tem – Ağu 2025</span><p>Borsa verisi için C++ paket ayrıştırıcı</p></div>
-      <div class="r"><b>Catch Soft</b><span>Oca 2024 – Ağu 2025</span><p>Spring Boot ve Vue ile ERP, e-fatura entegrasyonu</p></div>
-      <h3>Eğitim</h3>
-      <div class="r"><b>Kocaeli Üniversitesi</b><span>2022 – 2026</span><p>Bilgisayar Mühendisliği, lisans</p></div>
-      <div class="r"><b>BTK Akademi</b><span>2026</span><p>İleri Seviye Java Eğitimi</p></div>
-      <div class="r"><b>ALES</b><span>2026</span><p>Sayısal puan 77,90</p></div>
-      <h3>Diğer</h3>
-      <div class="r"><b>Huawei Student Developers, Kocaeli</b><span>Topluluk</span><p>Sosyal medya ekip lideri ve teknik ekip üyesi</p></div>
-      <div class="r"><b>Taekwondo Milli Sporcusu</b><span>Spor</span></div>
-      <div class="r"><b><a href="https://medium.com/@ssenak0/what-if-your-object-tracker-could-tell-you-how-far-it-drifted-77b281a67354" rel="noopener">What If Your Object Tracker Could Tell You How Far It Drifted?</a></b><span>Medium · Ağu 2026</span></div>
-    </div>
+<section class="sec works" id="works">
+  <h2 class="two">Fikirden yayına. <span>Çalışan işler.</span></h2>
+  <div class="grid">
+    <button class="card" data-p="dbh"><div class="cover" style="--c:#1d2147"><div class="phones"><img src="assets/dbh-learn.jpg" alt="" loading="lazy"><img src="assets/dbh-leaderboard.jpg" alt="" loading="lazy"><img src="assets/dbh-quests.jpg" alt="" loading="lazy"></div><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>DBH Vocab</h3><p>Mobil + Web</p></button>
+    <button class="card" data-p="tarif"><div class="cover fit mul" style="--c:#e6eddc"><img src="assets/p-tarif_dolabi_phone.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Tarif Dolabı</h3><p>Yapay Zekâ</p></button>
+    <button class="card" data-p="advent"><div class="cover"><img src="assets/h/tum-hediyeler.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Advent Takvimi</h3><p>Web · PWA</p></button>
+    <button class="card" data-p="mini"><div class="cover" style="--c:#d6384f"><div class="tcover">12<small>mini proje</small></div><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Advent'ten çıkanlar</h3><p>Oyun ve araçlar</p></button>
+    <button class="card" data-p="borsa"><div class="cover fit" style="--c:#f6f7fb"><img src="assets/p-mitrona_project_pc.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Borsa Paket Ayrıştırıcı</h3><p>Sistem · C++</p></button>
+    <button class="card" data-p="araba"><div class="cover"><img src="assets/p-araba_simulator_phone.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Araba Simülatörü</h3><p>Mobil · Yapay Zekâ</p></button>
+    <button class="card" data-p="hastane"><div class="cover fit" style="--c:#f6f7fb"><img src="assets/p-hastane_sistemi_pc.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Hastane Randevu Sistemi</h3><p>Web · ASP.NET</p></button>
+    <button class="card" data-p="hayvan"><div class="cover"><img src="assets/p-hayvan_tahmin_pc.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Hayvan Tahmin Sistemi</h3><p>Yapay Zekâ · Python</p></button>
+    <button class="card" data-p="bilet"><div class="cover fit" style="--c:#f6f7fb"><img src="assets/p-bilet_sistem_pc.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Bilet Satış Sistemi</h3><p>Masaüstü · Java</p></button>
+    <button class="card" data-p="hazine"><div class="cover"><img src="assets/p-hazine_avi.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Hazine Avı</h3><p>Oyun · C#</p></button>
+    <button class="card" data-p="erp"><div class="cover" style="--c:#23305c"><div class="tcover">ERP<small>Java eğitimi</small></div><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>ERP Projesi</h3><p>Web · Spring Boot</p></button>
+    <a class="card" href="https://medium.com/@ssenak0/what-if-your-object-tracker-could-tell-you-how-far-it-drifted-77b281a67354" target="_blank" rel="noopener"><div class="cover" style="--c:#111318"><div class="tcover" style="font-size:clamp(1.8rem,3.4vw,2.8rem);letter-spacing:-.04em">Object tracker ne kadar saptı?<small>Medium · İngilizce</small></div><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Yazı</h3><p>Medium</p></a>
   </div>
-</div>
+</section>
 
-<div class="wrap contact" id="iletisim">
-  <div class="sh"><h2>İletişim</h2><span class="mono">İş fırsatları için</span></div>
-  <p style="margin:34px 0 22px"><a class="mail" href="mailto:sena250817@gmail.com">sena250817@gmail.com</a></p>
-  <div class="soc">
-    <a href="https://www.linkedin.com/in/ssenak0" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/ssenak0" rel="noopener">GitHub</a>
-    <a href="https://medium.com/@ssenak0" rel="noopener">Medium</a>
-    <a href="https://www.instagram.com/senacode0" rel="noopener">Instagram</a>
+<section class="sec contact" id="contact">
+  <h2>Benimle iletişime geç!<br><span style="color:var(--mute)">Yeni fırsatlara açığım.</span></h2>
+  <div class="msg">
+    <header><img src="assets/duck-logo.png" alt=""><div>Sena</div></header>
+    <p class="time"><b>Bugün</b></p>
+    <p class="b in">Selam!</p>
+    <p class="b in">İş fırsatları için bana e-postayla yazabilirsin.</p>
+    <p class="b out"><a href="mailto:sena250817@gmail.com">sena250817@gmail.com</a></p>
+    <p class="b in">Diğer yerlerde de buradayım:</p>
+    <p class="b in"><span class="links"><a href="https://www.linkedin.com/in/ssenak0" rel="noopener">LinkedIn</a><a href="https://github.com/ssenak0" rel="noopener">GitHub</a><a href="https://medium.com/@ssenak0" rel="noopener">Medium</a><a href="https://www.instagram.com/senacode0" rel="noopener">Instagram</a></span></p>
   </div>
-</div>
+  <p class="fine">© 2026 Sena Köseoğlu · Kocaeli, Türkiye</p>
+</section>
 </main>
 
-<footer><div class="wrap"><span class="mono">© 2026 Sena Köseoğlu</span><span class="mono">Kocaeli, Türkiye</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script>
+(function(){
+var A='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+var MINI=[["Advent Hediyeleri, hepsi bir arada","397hXoMKaSLSXjpQBSZwRZ"],["Pomodoro Kafe","JZFZpbqvum63SUYWDMV5QQ"],["Klavye Kedisi","15LoUfwFUwMecxG2BY2dkz"],["Gece Yarısı Yolu","P7UAGQ89uV6QDs37y4YsHV"],["Charm Bileziğini Tasarla","VfetFdjo88fQEmCTDyTrEo"],["Harflerden Noel Ağacın","QN38p9tDo4Fh6gbLhjPhLi"],["Kıpır Kıpır","5WPdk5ErHRiXfeMcqtxc4b"],["2027 Planlayıcı","7BxKrQh1qa4YQwvrXycRSY"],["Yılbaşı Soru Kartları","DEdc8Pp9YZuXRUEKeczC4g"],["Yüzünü Noel Figürüne Koy","4TiPeXJXeBeNQH5pP3572v"],["Kar Küremi","35G77KEfSpu3xRuxWFfdiK"],["Kartını Aç","EeYwNVxskzVN9zsUpSk2AK"],["Sevdiğine Advent","ED57W87GQL7HRvve6B7HTv"]];
+var P={
+dbh:{t:"DBH Vocab",k:"Mobil + Web",ph:["dbh-learn","dbh-leaderboard","dbh-quests"],c:"#1d2147",
+ x:"YDS ve YÖKDİL öğrencileri için kelime uygulaması. Mobil uygulamayı, web sürümünü ve hocanın yönetim panelini tek başıma geliştirdim.",
+ f:[["3","platform: web, iOS, Android"],["12","Google Play test kullanıcısı"]],
+ ch:["Laravel","TypeScript","Capacitor","Filament","Docker"],
+ l:[["Web sürümünü aç","https://app.dilciburakhoca.com"]],n:"Web canlı. Android kapalı testte, iOS sürümü hazırlanıyor."},
+tarif:{t:"Tarif Dolabı",k:"Yapay Zekâ · Bitirme projesi",img:"p-tarif_dolabi_phone.jpg",c:"#e6eddc",mul:1,
+ x:"Buzdolabının fotoğrafından malzemeleri tanıyan, tazeliğini değerlendiren ve eldekilerle yapılabilecek tarifleri öneren mobil uygulama.",
+ f:[["%92,0","mAP · nesne tespiti"],["%98,69","tazelik doğruluğu"],["29","tanınan sınıf"]],
+ ch:["YOLOv8","EfficientNetB0","Gemini API","Flutter","PyTorch"]},
+advent:{t:"Advent Takvimi",k:"Web · PWA",img:"h/tum-hediyeler.jpg",c:"#f2dff0",
+ x:"1–25 Aralık için her gün yeni bir kapı açan interaktif takvim. Günün içeriği tek tıkla Story görseline dönüşüyor.",
+ f:[["25","kapı"],["WCAG 2.1 AA","erişilebilirlik testleri"]],
+ ch:["Laravel API","TypeScript","Tailwind","PWA"]},
+mini:{t:"Advent'ten çıkanlar",k:"Oyun ve araçlar",mini:1,
+ x:"Takvimin içinde yaptığım küçük oyunlar ve araçlar. Hepsi tarayıcıda açılıyor."},
+borsa:{t:"Borsa Paket Ayrıştırıcı",k:"Sistem · Staj projesi",img:"p-mitrona_project_pc.jpg",c:"#f6f7fb",
+ x:"Borsa altyapısı için MoldUDP ve ITCH protokollerini ayrıştıran düşük gecikmeli paket ayrıştırıcı.",ch:["C++","Libpcap","Wireshark"]},
+araba:{t:"Araba Simülatörü",k:"Mobil · Yapay Zekâ",img:"p-araba_simulator_phone.jpg",c:"#dfe2e8",
+ x:"Trafik işaretini tanıyıp hız uyarısı veren iOS sürücü asistanı prototipi.",ch:["Swift","YOLOv8"]},
+hastane:{t:"Hastane Randevu Sistemi",k:"Web",img:"p-hastane_sistemi_pc.jpg",c:"#f6f7fb",
+ x:"Hasta, doktor ve yönetici rolleriyle randevu ve tıbbi rapor yönetimi.",ch:["ASP.NET","C#"]},
+hayvan:{t:"Hayvan Tahmin Sistemi",k:"Yapay Zekâ",img:"p-hayvan_tahmin_pc.jpg",c:"#1b2233",
+ x:"Yüklenen görseli sınıflandırıp güven skoruyla gösteren masaüstü uygulaması.",ch:["Python","Tkinter"]},
+bilet:{t:"Bilet Satış Sistemi",k:"Masaüstü",img:"p-bilet_sistem_pc.jpg",c:"#f6f7fb",
+ x:"Yolcu bilgisi, koltuk seçimi ve ödeme akışı olan masaüstü uygulaması.",ch:["Java"]},
+hazine:{t:"Hazine Avı",k:"Oyun",img:"p-hazine_avi.jpg",c:"#1b2233",
+ x:"Seçilen boyutta tahtada oynanan masaüstü oyunu.",ch:["C#","Windows Forms"]},
+erp:{t:"ERP Projesi",k:"Web · Java eğitimi",c:"#23305c",type:"ERP",
+ x:"Java eğitimimde geliştirdiğim ERP: stok, tedarikçi ve izin talebi modülleri.",ch:["Spring Boot","Vue"]}
+};
+var dlg=document.getElementById('dlg'),last=null;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function open(id){
+ var p=P[id];if(!p)return;
+ var h='<div class="dh"><div><h3 id="dt">'+esc(p.t)+'</h3><span class="k">'+esc(p.k)+'</span></div><button class="x" aria-label="Kapat" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="dbody">';
+ if(p.ph){h+='<div class="dm ph" style="--c:'+p.c+'">'+p.ph.map(function(n){return '<img src="assets/'+n+'.jpg" alt="'+esc(p.t)+' ekranı">'}).join('')+'</div>'}
+ else if(p.img){h+='<div class="dm" style="--c:'+p.c+'"><img class="full" style="'+(p.mul?'mix-blend-mode:multiply':'')+'" src="assets/'+p.img+'" alt="'+esc(p.t)+'"></div>'}
+ h+='<p class="dtxt">'+esc(p.x)+'</p>';
+ if(p.n)h+='<p class="dtxt" style="margin-top:8px;color:#6a7592;font-size:1.05rem">'+esc(p.n)+'</p>';
+ if(p.f)h+='<div class="facts">'+p.f.map(function(f){return '<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div>';
+ if(p.ch)h+='<div class="chips">'+p.ch.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>';
+ if(p.l)h+='<div class="dl">'+p.l.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' '+A+'</a>'}).join('')+'</div>';
+ if(p.mini)h+='<ul class="mini">'+MINI.map(function(m){return '<li><a href="https://claude.ai/artifact/'+m[1]+'" target="_blank" rel="noopener">'+esc(m[0])+'<span>↗</span></a></li>'}).join('')+'</ul>';
+ h+='</div>';
+ dlg.innerHTML=h;last=document.activeElement;
+ dlg.querySelector('.x').addEventListener('click',function(){dlg.close()});
+ dlg.showModal();dlg.scrollTop=0;
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-p]');if(b){open(b.getAttribute('data-p'))}
+});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',function(){if(last&&last.focus)last.focus()});
+
+/* saat */
+var ck=document.getElementById('clock');
+function tick(){try{ck.textContent=new Intl.DateTimeFormat('tr-TR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).format(new Date())}catch(_){}}
+tick();setInterval(tick,30000);
+
+/* menü: hangi bölümdeyiz */
+var links=[].slice.call(document.querySelectorAll('.pill a.n'));
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+ document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
+}
+
+/* hafif imleç paralaksı (yalnızca geniş ekran, hareket tercihi açıksa) */
+var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var wide=window.matchMedia('(min-width:1181px) and (hover:hover)');
+if(!rm){
+ var tiles=[].slice.call(document.querySelectorAll('.tile'));
+ window.addEventListener('pointermove',function(e){
+  if(!wide.matches)return;
+  var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+  tiles.forEach(function(t){var d=+t.getAttribute('data-d');t.style.transform='translate('+(-x*d)+'px,'+(-y*d)+'px)'});
+ },{passive:true});
+}
+})();
+</script>
 </body>
 </html>
