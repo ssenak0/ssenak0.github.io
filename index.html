@@ -128,6 +128,20 @@ main,header,footer,section{position:relative;z-index:1}
 .rules li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.25);border-radius:16px;padding:12px 14px;font-size:.98rem}
 .rules b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--lime);color:var(--ink);font-family:var(--head)}
 
+.gifts{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:6px 6px 26px;margin:0 calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.gift{flex:0 0 min(300px,78vw);scroll-snap-align:start;text-decoration:none;border:2px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;box-shadow:5px 5px 0 var(--ink);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.gift:nth-child(odd){transform:rotate(-1.2deg)}.gift:nth-child(even){transform:rotate(1.2deg)}
+.gift:hover{transform:rotate(0) translateY(-8px);box-shadow:9px 11px 0 var(--ink)}
+.gift .im{aspect-ratio:4/3;display:grid;place-items:center;font-size:3.4rem;border-bottom:2px solid var(--ink);overflow:hidden}
+.gift .im img{width:100%;height:100%;object-fit:cover}
+.gift .tx{padding:16px 18px 20px}
+.gift h3{font-size:1.45rem;margin-bottom:4px}
+.gift p{font-size:.92rem;color:var(--mute)}
+.gift .go3{display:inline-block;margin-top:10px;font-weight:700;border-bottom:2px solid var(--ink)}
+.gift:hover .go3{background:var(--lime)}
+.g1{background:var(--lime)}.g2{background:var(--pink)}.g3{background:var(--duck)}.g4{background:var(--lilac)}.g5{background:#9fd8ff}.g6{background:var(--blue)}
+.gnote{margin-top:6px;color:var(--mute);font-size:.95rem}
+
 /* list */
 .list{border-top:2px solid var(--ink)}
 .row{display:grid;grid-template-columns:56px 1.5fr 2fr 1fr;gap:18px;align-items:center;padding:20px 8px;border-bottom:2px solid var(--ink);transition:background .2s,padding .3s;position:relative}
@@ -268,6 +282,25 @@ footer img{width:22px;display:inline;vertical-align:-5px;margin-right:6px}
       <ul class="chips"><li>Claude Code</li><li>MCP</li><li>Hook'lar</li></ul>
     </article>
   </div>
+</section>
+
+<section class="sec" id="atolye" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="title rv"><h2>Hediye Atölyesi</h2><p>Advent'in içinden çıkan küçük oyunlar ve araçlar. Hepsi tek tıkla açılıyor.</p></div>
+  <div class="gifts rv" tabindex="0" aria-label="Hediye projeleri, yana kaydır">
+    <a class="gift" href="https://claude.ai/artifact/JZFZpbqvum63SUYWDMV5QQ" target="_blank" rel="noopener"><div class="im"><img src="assets/h/pomodoro-kafe.jpg" alt="" loading="lazy"></div><div class="tx"><h3>Pomodoro Kafe</h3><p>Siparişini ver, kahven hazırlanırken çalış. Zamanlayıcılı bir kafe.</p><span class="go3">Dene ↗</span></div></a>
+    <a class="gift" href="https://claude.ai/artifact/15LoUfwFUwMecxG2BY2dkz" target="_blank" rel="noopener"><div class="im"><img src="assets/h/kedi-klavye.jpg" alt="" loading="lazy"></div><div class="tx"><h3>Klavye Kedisi</h3><p>Sen yaz, kedi patileriyle seninle yazsın.</p><span class="go3">Dene ↗</span></div></a>
+    <a class="gift" href="https://claude.ai/artifact/P7UAGQ89uV6QDs37y4YsHV" target="_blank" rel="noopener"><div class="im g6" aria-hidden="true">🌙</div><div class="tx"><h3>Gece Yarısı Yolu</h3><p>Karlı bir köyde, gece yarısı yürüyeceğin 3D yol.</p><span class="go3">Dene ↗</span></div></a>
+    <a class="gift" href="https://claude.ai/artifact/VfetFdjo88fQEmCTDyTrEo" target="_blank" rel="noopener"><div class="im g2" aria-hidden="true">💎</div><div class="tx"><h3>Charm Bileziğini Tasarla</h3><p>Charm seç, harf ekle, bileziğini hediye et.</p><span class="go3">Dene ↗</span></div></a>
+    <a class="gift" href="https://claude.ai/artifact/QN38p9tDo4Fh6gbLhjPhLi" target="_blank" rel="noopener"><div class="im"><img src="assets/h/harf-agaci.jpg" alt="" loading="lazy"></div><div class="tx"><h3>Harflerden Noel Ağacın</h3><p>İsminin harfleriyle kendi ağacını kur.</p><span class="go3">Dene ↗</span></div></a>
+    <a class="gift" href="https://claude.ai/artifact/5WPdk5ErHRiXfeMcqtxc4b" target="_blank" rel="noopener"><div class="im g3" aria-hidden="true">✏️</div><div class="tx"><h3>Kıpır Kıpır</h3><p>Çizimini yükle, canlansın.</p><span class="go3">Dene ↗</span></div></a>
+    <a class="gift" href="https://claude.ai/artifact/7BxKrQh1qa4YQwvrXycRSY" target="_blank" rel="noopener"><div class="im"><img src="assets/h/planlayici-2027.jpg" alt="" loading="lazy"></div><div class="tx"><h3>2027 Planlayıcı</h3><p>Yeni yılı planla, sayfa sayfa.</p><span class="go3">Dene ↗</span></div></a>
+    <a class="gift" href="https://claude.ai/artifact/DEdc8Pp9YZuXRUEKeczC4g" target="_blank" rel="noopener"><div class="im"><img src="assets/h/soru-kartlari.jpg" alt="" loading="lazy"></div><div class="tx"><h3>Yılbaşı Soru Kartları</h3><p>Arkadaşlarınla çek, cevapla, sohbet başlasın.</p><span class="go3">Dene ↗</span></div></a>
+    <a class="gift" href="https://claude.ai/artifact/4TiPeXJXeBeNQH5pP3572v" target="_blank" rel="noopener"><div class="im g4" aria-hidden="true">🎄</div><div class="tx"><h3>Yüzünü Noel Figürüne Koy</h3><p>Fotoğrafını yükle, Noel figürü ol.</p><span class="go3">Dene ↗</span></div></a>
+    <a class="gift" href="https://claude.ai/artifact/35G77KEfSpu3xRuxWFfdiK" target="_blank" rel="noopener"><div class="im g5" aria-hidden="true">❄️</div><div class="tx"><h3>Kar Küremi</h3><p>Advent 5. gün: kendi kar küreni hazırla.</p><span class="go3">Dene ↗</span></div></a>
+    <a class="gift" href="https://claude.ai/artifact/EeYwNVxskzVN9zsUpSk2AK" target="_blank" rel="noopener"><div class="im g1" aria-hidden="true">💌</div><div class="tx"><h3>Kartını Aç</h3><p>Sürpriz bir kartı aç.</p><span class="go3">Dene ↗</span></div></a>
+    <a class="gift" href="https://claude.ai/artifact/ED57W87GQL7HRvve6B7HTv" target="_blank" rel="noopener"><div class="im g2" aria-hidden="true">🎁</div><div class="tx"><h3>Sevdiğine Advent Calendar</h3><p>Sevdiğin için 25 günlük bir takvim hazırla.</p><span class="go3">Dene ↗</span></div></a>
+  </div>
+  <p class="gnote">Kaydır, beğendiğine tıkla. <a href="https://claude.ai/artifact/397hXoMKaSLSXjpQBSZwRZ" target="_blank" rel="noopener"><b>Hepsi bir arada: Advent Hediyeleri ↗</b></a></p>
 </section>
 
 <section class="sec" id="index" style="padding-top:clamp(40px,6vw,80px)">
