@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sena Köseoğlu — Yazılım & Yapay Zekâ</title>
 <meta name="description" content="Sena Köseoğlu'nun portfolyosu: mobil uygulamalar, web ürünleri ve yapay zekâ projeleri. Fikri çalışan ürüne çeviriyorum.">
 <meta property="og:title" content="Sena Köseoğlu — Portfolyo">
@@ -21,7 +21,7 @@
   --pad:clamp(20px,4vw,56px);
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -39,7 +39,7 @@ img{display:block;max-width:100%}
 .bar nav a{position:relative}
 .bar nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1.5px;background:currentColor;transition:right .3s}
 .bar nav a:hover::after{right:0}
-@media(max-width:560px){.bar nav{gap:16px}.bar nav a:first-child{display:none}}
+@media(max-width:560px){.bar{padding-top:max(14px,env(safe-area-inset-top))}.bar nav{gap:4px}.bar nav a{padding:12px 8px}.bar nav a:first-child{display:none}.bar .brand{padding:10px 0}.bar .brand span{display:inline}}
 
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 36px;position:relative}
@@ -85,6 +85,7 @@ img{display:block;max-width:100%}
 .pill:hover{background:var(--ink);color:var(--paper)}
 .pill.solid{background:var(--ink);color:var(--paper)}
 .pill.solid:hover{background:var(--duck);color:var(--ink);border-color:var(--duck)}
+@media(max-width:700px){body{font-size:16px}.hero{padding-top:96px}.hero h1{font-size:clamp(2.7rem,14.5vw,5rem)}.stage{border-radius:22px}.pill{padding:11px 18px}.craft{border-radius:26px}.head{margin-bottom:30px}.row{padding:18px 0}.row:hover{padding-inline:0;background:none}.contact a.mail{font-size:clamp(1.6rem,8vw,3rem);word-break:break-all}}
 @media(max-width:700px){.stage.duck,.stage.night{min-height:0}}
 @media(max-width:900px){.case,.case.rev{grid-template-columns:1fr}.case.rev .copy{order:0}.case .copy{position:static}}
 
@@ -175,6 +176,7 @@ footer img{width:22px;display:inline;vertical-align:-5px;margin-right:6px}
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
+@media(max-width:700px){.stage.duck{min-height:0;padding-top:36px}.stage.night{min-height:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.marquee div{animation:none}.dot{animation:none}}
 </style>
 </head>
@@ -237,7 +239,7 @@ footer img{width:22px;display:inline;vertical-align:-5px;margin-right:6px}
         <li><span>Yığın</span><span>Laravel 13 API, TypeScript, Tailwind 4</span></li>
         <li><span>Erişilebilirlik</span><span>WCAG 2.1 AA testleri</span></li>
       </ul>
-      <div class="links"><a class="pill solid" href="https://www.instagram.com/sena.code" rel="noopener">@sena.code</a></div>
+      <div class="links"><a class="pill solid" href="https://www.instagram.com/senacode0" rel="noopener">@senacode0</a></div>
     </div>
     <div class="stage night" role="img" aria-label="Advent takviminin 25 kapısı, bugüne kadar açılanlar vurgulu">
       <div class="big">Her gün bir kapı.<br>Her kapıda bir sürpriz.</div>
@@ -271,11 +273,12 @@ footer img{width:22px;display:inline;vertical-align:-5px;margin-right:6px}
     <div class="row rv" data-img="assets/dbh-learn.jpg"><span class="n">01</span><h3>DBH Vocab</h3><p>YDS/YÖKDİL kelime uygulaması, Android ve iOS</p><span class="t">Laravel · Capacitor</span><img class="th" src="assets/dbh-learn.jpg" alt="" loading="lazy"></div>
     <div class="row rv" data-img="assets/p-tarif_dolabi_phone.jpg"><span class="n">02</span><h3>Tarif Dolabı</h3><p>Görüntü işleme ile tarif öneren mobil uygulama</p><span class="t">YOLOv8 · Gemini</span><img class="th" src="assets/p-tarif_dolabi_phone.jpg" alt="" loading="lazy"></div>
     <div class="row rv" data-img="assets/p-mitrona_project_pc.jpg"><span class="n">03</span><h3>Borsa Paket Ayrıştırıcı</h3><p>MoldUDP ve ITCH protokolü için düşük gecikmeli C++ mimarisi</p><span class="t">C++ · Libpcap</span><img class="th" src="assets/p-mitrona_project_pc.jpg" alt="" loading="lazy"></div>
-    <div class="row rv" data-img="assets/p-araba_simulator_phone.jpg"><span class="n">04</span><h3>Araba Simülatörü</h3><p>Trafik işaretini tanıyıp hız uyarısı veren iOS sürücü asistanı prototipi</p><span class="t">Swift · YOLOv8</span><img class="th" src="assets/p-araba_simulator_phone.jpg" alt="" loading="lazy"></div>
-    <div class="row rv" data-img="assets/p-hastane_sistemi_pc.jpg"><span class="n">05</span><h3>Hastane Randevu Sistemi</h3><p>Hasta, doktor ve yönetici rolleriyle randevu ve tıbbi rapor yönetimi</p><span class="t">ASP.NET · C#</span><img class="th" src="assets/p-hastane_sistemi_pc.jpg" alt="" loading="lazy"></div>
-    <div class="row rv" data-img="assets/p-hayvan_tahmin_pc.jpg"><span class="n">06</span><h3>Hayvan Tahmin Sistemi</h3><p>Yüklenen görseli sınıflandırıp güven skoruyla gösteren masaüstü uygulaması</p><span class="t">Python · Görüntü sınıflandırma</span><img class="th" src="assets/p-hayvan_tahmin_pc.jpg" alt="" loading="lazy"></div>
-    <div class="row rv" data-img="assets/p-bilet_sistem_pc.jpg"><span class="n">07</span><h3>Bilet Satış Sistemi</h3><p>Yolcu bilgisi, koltuk seçimi ve ödeme akışı olan masaüstü uygulaması</p><span class="t">Java</span><img class="th" src="assets/p-bilet_sistem_pc.jpg" alt="" loading="lazy"></div>
-    <div class="row rv" data-img="assets/p-hazine_avi.jpg"><span class="n">08</span><h3>Hazine Avı</h3><p>Kullanıcının seçtiği boyutta tahtada oynanan masaüstü oyunu</p><span class="t">C# · Windows Forms</span><img class="th" src="assets/p-hazine_avi.jpg" alt="" loading="lazy"></div>
+    <div class="row rv"><span class="n">04</span><h3>NexusERP</h3><p>Stok, tedarikçi, işlem ve izin talebi modülleri olan ERP. Java eğitimi projem</p><span class="t">Spring Boot · Vue 3</span></div>
+    <div class="row rv" data-img="assets/p-araba_simulator_phone.jpg"><span class="n">05</span><h3>Araba Simülatörü</h3><p>Trafik işaretini tanıyıp hız uyarısı veren iOS sürücü asistanı prototipi</p><span class="t">Swift · YOLOv8</span><img class="th" src="assets/p-araba_simulator_phone.jpg" alt="" loading="lazy"></div>
+    <div class="row rv" data-img="assets/p-hastane_sistemi_pc.jpg"><span class="n">06</span><h3>Hastane Randevu Sistemi</h3><p>Hasta, doktor ve yönetici rolleriyle randevu ve tıbbi rapor yönetimi</p><span class="t">ASP.NET · C#</span><img class="th" src="assets/p-hastane_sistemi_pc.jpg" alt="" loading="lazy"></div>
+    <div class="row rv" data-img="assets/p-hayvan_tahmin_pc.jpg"><span class="n">07</span><h3>Hayvan Tahmin Sistemi</h3><p>Yüklenen görseli sınıflandırıp güven skoruyla gösteren masaüstü uygulaması</p><span class="t">Python · Görüntü sınıflandırma</span><img class="th" src="assets/p-hayvan_tahmin_pc.jpg" alt="" loading="lazy"></div>
+    <div class="row rv" data-img="assets/p-bilet_sistem_pc.jpg"><span class="n">08</span><h3>Bilet Satış Sistemi</h3><p>Yolcu bilgisi, koltuk seçimi ve ödeme akışı olan masaüstü uygulaması</p><span class="t">Java</span><img class="th" src="assets/p-bilet_sistem_pc.jpg" alt="" loading="lazy"></div>
+    <div class="row rv" data-img="assets/p-hazine_avi.jpg"><span class="n">09</span><h3>Hazine Avı</h3><p>Kullanıcının seçtiği boyutta tahtada oynanan masaüstü oyunu</p><span class="t">C# · Windows Forms</span><img class="th" src="assets/p-hazine_avi.jpg" alt="" loading="lazy"></div>
   </div>
 </section>
 
@@ -303,7 +306,7 @@ footer img{width:22px;display:inline;vertical-align:-5px;margin-right:6px}
       <div class="sub">Eğitim ve topluluk</div>
       <ul class="tl">
         <li><span class="y">2022 – 2026</span><div><b>Kocaeli Üniversitesi</b><p>Bilgisayar Mühendisliği, lisans. ALES Sayısal 77,90 (156.258 aday arasında 16.852. sıra).</p></div></li>
-        <li><span class="y">Topluluk</span><div><b>Huawei Student Developers, Kocaeli</b><p>Sosyal medya başkanı ve teknik ekip üyesi.</p></div></li>
+        <li><span class="y">Topluluk</span><div><b>Huawei Student Developers, Kocaeli</b><p>Sosyal medya ekip lideri ve teknik ekip üyesi.</p></div></li>
       </ul>
     </div>
   </div>
@@ -316,7 +319,7 @@ footer img{width:22px;display:inline;vertical-align:-5px;margin-right:6px}
   <div class="socials">
     <a class="pill" href="https://github.com/ssenak0" rel="noopener">GitHub</a>
     <a class="pill" href="https://www.linkedin.com/in/ssenak0" rel="noopener">LinkedIn</a>
-    <a class="pill" href="https://www.instagram.com/sena.code" rel="noopener">Instagram</a>
+    <a class="pill" href="https://www.instagram.com/senacode0" rel="noopener">Instagram</a>
   </div>
 </section>
 
@@ -347,6 +350,7 @@ footer img{width:22px;display:inline;vertical-align:-5px;margin-right:6px}
 (function(){
   var peek=document.getElementById('peek'), img=peek.querySelector('img');
   document.querySelectorAll('.row').forEach(function(r){
+    if(!r.dataset.img) return;
     r.addEventListener('mouseenter',function(){img.src=r.dataset.img;peek.classList.add('on')});
     r.addEventListener('mouseleave',function(){peek.classList.remove('on')});
     r.addEventListener('mousemove',function(e){peek.style.left=(e.clientX+60)+'px';peek.style.top=e.clientY+'px'});
