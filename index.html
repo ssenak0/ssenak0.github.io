@@ -322,7 +322,7 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
   <div class="grid">
     <button class="card" data-p="dbh"><div class="cover in"><div class="phones"><img src="assets/dbh-learn.jpg" alt="" loading="lazy"><img src="assets/dbh-leaderboard.jpg" alt="" loading="lazy"><img src="assets/dbh-quests.jpg" alt="" loading="lazy"></div><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>DBH Vocab</h3><p>Mobil + Web</p></button>
     <button class="card" data-p="tarif"><div class="cover fit" style="--z:1.2"><img src="assets/p-tarif_dolabi_phone.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Tarif Dolabı</h3><p>Yapay Zekâ</p></button>
-    <button class="card" data-p="advent"><div class="cover in"><img src="assets/h/tum-hediyeler.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Advent Takvimi</h3><p>Web · PWA</p></button>
+    <button class="card" data-p="advent"><div class="cover in"><img src="assets/h/tum-hediyeler.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Advent Takvimi</h3><p>Web</p></button>
     <button class="card" data-p="mini"><div class="cover"><div class="tcover">15<small>mini proje</small></div><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Advent'ten çıkanlar</h3><p>Oyun ve araçlar</p></button>
     <button class="card" data-p="borsa"><div class="cover fit" style="--z:1.08"><img src="assets/p-mitrona_project_pc.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Borsa Paket Ayrıştırıcı</h3><p>Sistem · C++</p></button>
     <button class="card" data-p="araba"><div class="cover in"><img src="assets/p-araba_simulator_phone.jpg" alt="" loading="lazy"><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>Araba Simülatörü</h3><p>Mobil · Yapay Zekâ</p></button>
@@ -368,12 +368,13 @@ tarif:{t:"Tarif Dolabı",k:"Yapay Zekâ · Bitirme projesi",img:"p-tarif_dolabi_
  x:"Buzdolabının fotoğrafından malzemeleri tanıyan, tazeliğini değerlendiren ve eldekilerle yapılabilecek tarifleri öneren mobil uygulama.",
  f:[["%92,0","mAP · nesne tespiti"],["%98,69","tazelik doğruluğu"],["29","tanınan sınıf"]],
  ch:["YOLOv8","EfficientNetB0","Gemini API","Flutter","PyTorch"]},
-advent:{t:"Advent Takvimi",k:"Web · PWA",img:"h/tum-hediyeler.jpg",c:"#f2dff0",
- x:"1–24 Aralık için her gün yeni bir kapı açan interaktif takvim. Günün içeriği tek tıkla Story görseline dönüşüyor.",
- f:[["24","kapı"],["WCAG 2.1 AA","erişilebilirlik testleri"]],
- ch:["Laravel API","TypeScript","Tailwind","PWA"]},
+advent:{t:"Advent Takvimi",k:"Web",img:"h/tum-hediyeler.jpg",c:"#f2dff0",
+ x:"Aralık boyunca her gün yeni bir çekmecesi açılan interaktif advent takvimi. Her çekmecede yeni bir hediye var.",
+ f:[["24","çekmece"],["15","mini oyun ve araç"]],
+ ch:["HTML","CSS","JavaScript"],
+ l:[["Takvimi aç","https://claude.ai/artifact/397hXoMKaSLSXjpQBSZwRZ"]]},
 mini:{t:"Advent'ten çıkanlar",k:"Oyun ve araçlar",mini:1,
- x:"Takvimin içinde yaptığım küçük oyunlar ve araçlar. Hepsi tarayıcıda açılıyor."},
+ x:"Takvimin içinde yaptığım küçük oyunlar ve araçlar. Çoğu tarayıcıda açılıyor."},
 borsa:{t:"Borsa Paket Ayrıştırıcı",k:"Sistem · Staj projesi",img:"p-mitrona_project_pc.jpg",c:"#f6f7fb",
  x:"Borsa altyapısı için MoldUDP ve ITCH protokollerini ayrıştıran düşük gecikmeli paket ayrıştırıcı.",ch:["C++","Libpcap","Wireshark"]},
 araba:{t:"Araba Simülatörü",k:"Mobil · Yapay Zekâ",img:"p-araba_simulator_phone.jpg",c:"#dfe2e8",
