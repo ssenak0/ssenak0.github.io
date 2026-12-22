@@ -15,8 +15,8 @@
 <style>
 :root{--ink:#111318;--mute:#7b87a6;--soft:#eef1f8;--card:#fff;--r:28px;--font:"Inter Tight","Helvetica Neue",Arial,system-ui,sans-serif;--pad:clamp(14px,2.4vw,28px)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{font:400 18px/1.35 var(--font);letter-spacing:-.015em;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow:hidden;font:400 18px/1.35 var(--font);letter-spacing:-.015em;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;
 background:
  radial-gradient(55% 45% at 12% 18%,#b3c5ea 0%,rgba(179,197,234,0) 70%),
  radial-gradient(45% 50% at 85% 8%,#eef3fc 0%,rgba(238,243,252,0) 70%),
@@ -55,12 +55,22 @@ img{display:block;max-width:100%}
 @media(max-width:350px){.right{display:none}}
 
 section{position:relative}
-.sec{min-height:100svh;padding:clamp(96px,12vw,120px) var(--pad) 70px}
+.stage{position:fixed;inset:0}
+.page{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:clamp(96px,12vw,120px) var(--pad) 70px;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .26s ease,visibility 0s linear .26s;outline:none;scrollbar-width:thin;scrollbar-color:rgba(60,80,130,.3) transparent}
+.page>*{flex-shrink:0}
+.page.active{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .55s ease .1s,visibility 0s}
+@keyframes rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes popin{from{opacity:0;scale:.55;translate:0 18px}to{opacity:1;scale:1;translate:0 0}}
+.page.active [data-r]{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 200ms)}
+.page.active .tile[data-r]{animation:popin .9s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0)*90ms + 150ms)}
+.fly{position:fixed;z-index:15;object-fit:contain;pointer-events:none;display:none}
+.fly.fb{mix-blend-mode:multiply}
+.av.fh img{opacity:0!important}
 .two{font-weight:500}
 .two span{color:var(--mute)}
 
 /* ana sayfa */
-.home{display:grid;place-items:center;overflow:hidden}
+.home{display:grid;place-items:safe center}
 .center{text-align:center;max-width:540px}
 .bubble{display:inline-block;background:#fff;padding:13px 24px;border-radius:26px;position:relative;margin-bottom:16px;font-size:1.15rem}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:0 0 6px 0;clip-path:polygon(100% 0,100% 100%,0 100%)}
@@ -216,7 +226,7 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
 .mini a:hover{background:#f6f8fc}
 .mini a span{color:var(--mute)}
 @media(max-width:560px){.dh{padding:14px 12px 8px 18px}.dh h3{font-size:1.4rem}.dbody{padding:4px 18px 24px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.av img.fb,.tile .ic,.dot{animation:none}dialog[open]{animation:none}.cover>img{transition:none}}
+@media(prefers-reduced-motion:reduce){.page,.page.active{transition:none}.page.active [data-r]{animation:none}.av img.fb,.tile .ic,.dot{animation:none}dialog[open]{animation:none}.cover>img{transition:none}}
 </style>
 </head>
 <body>
@@ -237,8 +247,8 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
   </div>
 </div>
 
-<main>
-<section class="sec home" id="home">
+<main class="stage" id="stage">
+<section class="page home" id="home" tabindex="-1" aria-label="Ana sayfa">
   <div class="tiles" id="tiles">
     <button class="tile t1" data-p="dbh" data-d="22"><span class="ic" style="background:#5b3df5">D</span><span class="l">DBH Vocab</span></button>
     <button class="tile t2" data-p="araba" data-d="14"><span class="ic" style="background:#f0713a">S</span><span class="l">Araba Simülatörü</span></button>
@@ -250,7 +260,7 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
 
   <div class="center">
     <div class="bubble">hoş geldin!</div>
-    <div class="av" data-av><img class="fb" src="assets/duck-logo.png" alt="Sena"></div>
+    <div class="av" data-av data-anchor><img class="fb" src="assets/duck-logo.png" alt="Sena"></div>
     <p class="intro">Merhaba, ben Sena. Düşündüğüm şeyleri çalışan ürüne çeviren bir bilgisayar mühendisiyim. Kocaeli'deyim.</p>
   </div>
 
@@ -260,9 +270,9 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
   </div>
 </section>
 
-<section class="sec about" id="about">
+<section class="page about" id="about" tabindex="-1" aria-label="Hakkımda">
   <div class="aboutTop">
-    <div class="av" data-av><img class="fb" src="assets/duck-logo.png" alt="Sena"></div>
+    <div class="av" data-av data-anchor><img class="fb" src="assets/duck-logo.png" alt="Sena"></div>
     <p class="big two">Kocaeli Üniversitesi Bilgisayar Mühendisliği mezunuyum. <span>Mobil, web ve yapay zekâ projeleri geliştiriyorum. Düşündüğüm şeyleri mühendislikle birleştirip insanlara sunuyorum.</span></p>
   </div>
 
@@ -305,7 +315,7 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
   </div>
 </section>
 
-<section class="sec works" id="works">
+<section class="page works" id="works" tabindex="-1" aria-label="İşler">
   <h2 class="two">Fikirden yayına. <span>Çalışan işler.</span></h2>
   <div class="grid">
     <button class="card" data-p="dbh"><div class="cover" style="--c:#1d2147"><div class="phones"><img src="assets/dbh-learn.jpg" alt="" loading="lazy"><img src="assets/dbh-leaderboard.jpg" alt="" loading="lazy"><img src="assets/dbh-quests.jpg" alt="" loading="lazy"></div><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><h3>DBH Vocab</h3><p>Mobil + Web</p></button>
@@ -323,10 +333,10 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
   </div>
 </section>
 
-<section class="sec contact" id="contact">
+<section class="page contact" id="contact" tabindex="-1" aria-label="İletişim">
   <h2>Benimle iletişime geç!<br><span style="color:var(--mute)">Yeni fırsatlara açığım.</span></h2>
   <div class="msg">
-    <header><img src="assets/duck-logo.png" alt=""><div>Sena</div></header>
+    <header><img src="assets/avatar/c.png" onerror="this.onerror=null;this.src='assets/duck-logo.png'" alt=""><div>Sena</div></header>
     <p class="time"><b>Bugün</b></p>
     <p class="b in">Selam!</p>
     <p class="b in">İş fırsatları için bana e-postayla yazabilirsin.</p>
@@ -339,6 +349,8 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
 </main>
 
 <dialog id="dlg" aria-labelledby="dt"></dialog>
+<img class="fly" id="fly" alt="" aria-hidden="true">
+<noscript><style>body{overflow:auto}.stage{position:static}.page{position:static;visibility:visible;opacity:1;pointer-events:auto;overflow:visible}</style></noscript>
 
 <script>
 (function(){
@@ -416,12 +428,53 @@ var ck=document.getElementById('clock');
 function tick(){try{ck.textContent=new Intl.DateTimeFormat('tr-TR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).format(new Date())}catch(_){}}
 tick();setInterval(tick,30000);
 
-/* menü: hangi bölümdeyiz */
-var links=[].slice.call(document.querySelectorAll('.pill a.n'));
-if('IntersectionObserver' in window){
- var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
- document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
-}
+/* sayfa geçişleri: her bölüm ayrı bir sayfa, kaydırmak sayfa değiştirmez */
+var tilesAll=[].slice.call(document.querySelectorAll('.tile'));
+var pageGo;
+(function(){
+ var pages={};[].slice.call(document.querySelectorAll('.stage .page')).forEach(function(p){pages[p.id]=p});
+ var links=[].slice.call(document.querySelectorAll('.pill a.n')),fly=document.getElementById('fly');
+ var rmq=window.matchMedia('(prefers-reduced-motion: reduce)').matches,cur=null,flight=null;
+ function mark(sel,root){var i=0;[].slice.call(root.querySelectorAll(sel)).forEach(function(el){el.setAttribute('data-r','');el.style.setProperty('--i',i++)})}
+ mark('.tile, .bubble, .intro, .foot',pages.home);
+ mark('.big, .cards3 .box, .how',pages.about);
+ mark('h2, .card',pages.works);
+ mark('h2, .msg, .fine',pages.contact);
+ function setActive(id){
+  Object.keys(pages).forEach(function(k){var p=pages[k],on=k===id;p.classList.toggle('active',on);if(on){p.removeAttribute('inert');p.setAttribute('aria-hidden','false')}else{p.setAttribute('inert','');p.setAttribute('aria-hidden','true')}});
+  links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ }
+ function visAv(p){var l=p.querySelectorAll('.av'),h=innerHeight;for(var i=0;i<l.length;i++){var r=l[i].getBoundingClientRect();if(r.width>20&&r.bottom>0&&r.top<h)return l[i]}return null}
+ function doFlight(fa,ta){
+  if(flight){flight.cancel();flight=null}
+  var fi=fa.querySelector('img'),r1=fa.getBoundingClientRect(),r2=ta.getBoundingClientRect();
+  fly.src=fi.src;fly.className='fly'+(fi.classList.contains('fb')?' fb':'');
+  fly.style.cssText='display:block;left:'+r1.left+'px;top:'+r1.top+'px;width:'+r1.width+'px;height:'+r1.height+'px';
+  fa.classList.add('fh');ta.classList.add('fh');
+  flight=fly.animate([{left:r1.left+'px',top:r1.top+'px',width:r1.width+'px',height:r1.height+'px'},{left:r2.left+'px',top:r2.top+'px',width:r2.width+'px',height:r2.height+'px'}],{duration:780,easing:'cubic-bezier(.65,0,.2,1)',fill:'forwards'});
+  var f=flight;
+  f.onfinish=function(){fa.classList.remove('fh');ta.classList.remove('fh');fly.style.display='none';f.cancel();if(flight===f)flight=null};
+ }
+ pageGo=function(id,push,instant){
+  var next=pages[id];if(!next||next===cur)return;
+  var from=null,to=null;
+  next.scrollTop=0;
+  if(cur&&!instant&&!rmq){from=visAv(cur);to=next.querySelector('[data-anchor]');if(to&&to.getBoundingClientRect().width<20)to=null}
+  if(from&&to)doFlight(from,to);
+  setActive(id);
+  if(cur&&cur!==next){var old=cur;setTimeout(function(){if(!old.classList.contains('active'))old.scrollTop=0},400)}
+  cur=next;
+  if(push)history.pushState(null,'','#'+id);
+  try{next.focus({preventScroll:true})}catch(_){}
+ };
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute('href').slice(1);if(!pages[id])return;
+  e.preventDefault();pageGo(id,true);
+ });
+ window.addEventListener('popstate',function(){var id=location.hash.slice(1);pageGo(pages[id]?id:'home',false)});
+ var first=location.hash.slice(1);pageGo(pages[first]?first:'home',false,true);
+})();
 
 /* avatar: imlece bakar (assets/avatar/ içindeki kareler varsa), yoksa hafifçe döner */
 (function(){
@@ -436,7 +489,8 @@ if('IntersectionObserver' in window){
  probe.src=base+'c.png';
  var mx=innerWidth/2,my=innerHeight/2,rmq=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  window.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
- var cur=avs.map(function(){return{x:0,y:0,k:'c'}});
+ var cur=avs.map(function(){return{x:0,y:0,k:'c',w:'c',n:0}});
+ var wide=window.matchMedia('(min-width:1181px) and (hover:hover)'),tiles=tilesAll;tiles.forEach(function(t){t._x=0;t._y=0});
  function pick(dx,dy,dist){
   if(dist<.16)return 'c';
   var a=Math.atan2(dy,dx)*180/Math.PI,k;
@@ -447,45 +501,40 @@ if('IntersectionObserver' in window){
  }
  function loop(){
   avs.forEach(function(a,i){
+   var act=document.querySelector('.page.active');if(!act||!act.contains(a))return;
    var r=a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
    var cx=r.left+r.width/2,cy=r.top+r.height/2,dx=(mx-cx),dy=(my-cy),n=Math.max(innerWidth,innerHeight)/2;
    var nx=Math.max(-1,Math.min(1,dx/n)),ny=Math.max(-1,Math.min(1,dy/n)),c=cur[i];
    c.x+=(nx-c.x)*.12;c.y+=(ny-c.y)*.12;
    var img=a.querySelector('img');
    if(!rmq)img.style.transform='perspective(700px) rotateY('+(c.x*14)+'deg) rotateX('+(-c.y*10)+'deg)';
-   if(a.classList.contains('sp')){var k=pick(dx,dy,Math.hypot(nx,ny));if(k!==c.k&&ok[k]){c.k=k;img.src=base+k+'.png'}}
+   if(a.classList.contains('sp')){var k=pick(dx,dy,Math.hypot(nx,ny));if(k===c.w){c.n++}else{c.w=k;c.n=0}if(c.n>=2&&k!==c.k&&ok[k]){c.k=k;img.src=base+k+'.png'}}
   });
+  var act2=document.querySelector('.page.active');
+  if(wide.matches&&act2&&act2.id==='home'){
+   var px=(mx/innerWidth-.5),py=(my/innerHeight-.5);
+   tiles.forEach(function(t){var d=+t.getAttribute('data-d')||16;t._x+=(-px*d-t._x)*.07;t._y+=(-py*d-t._y)*.07;t.style.transform='translate3d('+t._x.toFixed(2)+'px,'+t._y.toFixed(2)+'px,0)'});
+  }
   requestAnimationFrame(loop);
  }
  if(!rmq)requestAnimationFrame(loop);
 })();
 
-/* deneyim akışı: kaydırdıkça avatarın çevresinden geçer */
+/* deneyim akışı: sayfa içinde kaydırdıkça avatarın çevresinden geçer */
 (function(){
  var story=document.getElementById('story');if(!story)return;
- var its=[].slice.call(story.querySelectorAll('.it')),n=its.length,wide=window.matchMedia('(min-width:1001px)'),tk=false;
+ var pg=story.closest('.page'),its=[].slice.call(story.querySelectorAll('.it')),n=its.length,wide=window.matchMedia('(min-width:1001px)'),tk=false;
  function upd(){
   tk=false;
   if(!wide.matches)return;
-  var vh=innerHeight,top=story.getBoundingClientRect().top,total=story.offsetHeight-vh;
+  var vh=innerHeight,top=story.getBoundingClientRect().top-pg.getBoundingClientRect().top,total=story.offsetHeight-vh;
   var p=Math.max(0,Math.min(1,-top/total)),travel=vh*(1+(n-1)*.3)+vh*.25;
   its.forEach(function(it,i){it.style.transform='translateY('+(vh*(1+i*.3)-p*travel)+'px)'});
  }
  function req(){if(!tk){tk=true;requestAnimationFrame(upd)}}
- addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+ pg.addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
 })();
 
-/* hafif imleç paralaksı (yalnızca geniş ekran, hareket tercihi açıksa) */
-var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var wide=window.matchMedia('(min-width:1181px) and (hover:hover)');
-if(!rm){
- var tiles=[].slice.call(document.querySelectorAll('.tile'));
- window.addEventListener('pointermove',function(e){
-  if(!wide.matches)return;
-  var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
-  tiles.forEach(function(t){var d=+t.getAttribute('data-d');t.style.transform='translate('+(-x*d)+'px,'+(-y*d)+'px)'});
- },{passive:true});
-}
 })();
 </script>
 </body>
