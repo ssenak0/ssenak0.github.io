@@ -64,8 +64,11 @@ section{position:relative}
 .center{text-align:center;max-width:540px}
 .bubble{display:inline-block;background:#fff;padding:13px 24px;border-radius:26px;position:relative;margin-bottom:16px;font-size:1.15rem}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:0 0 6px 0;clip-path:polygon(100% 0,100% 100%,0 100%)}
-.duck{width:156px;margin:6px auto 22px;mix-blend-mode:multiply;animation:bob 5s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.av{width:156px;height:156px;margin:6px auto 22px;position:relative}
+.av img{width:100%;height:100%;object-fit:contain;will-change:transform;transform-origin:50% 70%}
+.av img.fb{mix-blend-mode:multiply;animation:bob 5s ease-in-out infinite}
+.av.sp{width:clamp(190px,19vw,270px);height:clamp(190px,19vw,270px)}
+@keyframes bob{50%{translate:0 -8px}}
 .intro{font-size:1.35rem;line-height:1.22;color:#5870a8;font-weight:500}
 .tiles{position:absolute;inset:0}
 .tile{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:6px;will-change:transform}
@@ -73,6 +76,17 @@ section{position:relative}
 .tile:hover .ic,.tile:focus-visible .ic{transform:scale(1.1) rotate(-4deg)}
 .tile span.l{font-size:1.1rem}
 @keyframes fl{50%{translate:0 -9px}}
+.pv{position:absolute;left:50%;top:50%;width:236px;background:#fff;border-radius:20px;padding:8px 8px 12px;text-align:left;box-shadow:0 18px 50px rgba(40,60,110,.28);opacity:0;pointer-events:none;transform:translate(-50%,-64%) scale(.94);transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.3,1.2);z-index:6}
+.pv .pi{aspect-ratio:4/3;border-radius:13px;background:var(--c,#eef1f8);overflow:hidden}
+.pv .pi img{width:100%;height:100%;object-fit:cover}
+.pv .pi.fit img{object-fit:contain;padding:6%}
+.pv .pt{display:flex;justify-content:space-between;gap:8px;margin:9px 4px 0;font-size:1rem}
+.pv .pt span{color:var(--mute);font-size:.88rem;white-space:nowrap}
+.pv p{margin:4px 4px 0;color:#6a7592;font-size:.88rem;line-height:1.25}
+.pv small{display:block;margin:6px 4px 0;color:#2f6bff;font-size:.82rem}
+.tile:hover,.tile:focus-visible{z-index:7}
+.tile:hover .pv,.tile:focus-visible .pv{opacity:1;transform:translate(-50%,-64%) scale(1)}
+@media(max-width:1180px){.pv{display:none}}
 .t1{left:7%;top:22%}.t2{left:16%;top:55%}.t3{left:5%;top:72%}
 .t4{right:24%;top:15%}.t5{right:6%;top:44%}.t6{right:13%;top:74%}
 .t2 .ic{animation-delay:-1.5s}.t3 .ic{animation-delay:-3s}.t4 .ic{animation-delay:-2s}.t5 .ic{animation-delay:-4s}.t6 .ic{animation-delay:-.7s}
@@ -109,6 +123,28 @@ section{position:relative}
 .how li b::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#fff;color:var(--ink);font-size:.8rem;margin-right:8px}
 .stack{max-width:1080px;margin-top:18px;text-align:center;color:#5f719e;font-size:.98rem;line-height:1.6}
 @media(max-width:900px){.cards3{grid-template-columns:1fr}.how{grid-template-columns:1fr}.how ol{grid-template-columns:1fr}}
+
+/* hakkımda: kaydırınca deneyim akışı */
+.aboutTop{min-height:calc(100svh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.story{height:380vh;position:relative;width:100vw;margin-left:calc(50% - 50vw)}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.stick .lbl{position:absolute;top:92px;left:0;right:0;text-align:center;color:var(--mute);font-size:1.05rem}
+.stick .av{margin:0}
+.it{position:absolute;top:0;width:min(320px,34vw);will-change:transform;line-height:1.2}
+.it b{font-weight:500;font-size:1.15rem;display:block}
+.it b em{font-style:normal;font-weight:400}
+.it span{color:#8a98ba;font-size:1.02rem}
+.it.l{left:calc(50% - 150px - min(320px,34vw) - var(--x,0px));text-align:right}
+.it.r{left:calc(50% + 150px + var(--x,0px))}
+@media(max-width:1000px){
+ .story{height:auto;width:auto;margin:34px 0 0;align-self:stretch}
+ .stick{position:static;height:auto;overflow:visible;display:flex;flex-direction:column;align-items:stretch;max-width:560px;width:100%;margin:0 auto}
+ .stick .lbl{position:static;text-align:left;margin-bottom:12px}
+ .stick .av{display:none}
+ .it,.it.l,.it.r{position:static!important;left:auto!important;width:auto!important;margin:0!important;transform:none!important;text-align:left!important;padding:14px 0;border-top:1px solid rgba(17,19,24,.1)}
+}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.chips2 span{background:#eef1f7;border-radius:12px;padding:7px 12px;font-size:.96rem}
 
 /* işler */
 .works h2{font-size:clamp(1.7rem,3.8vw,3rem);line-height:1.08;text-align:center;letter-spacing:-.03em;margin:clamp(8px,3vw,32px) auto clamp(34px,6vw,64px);max-width:16em}
@@ -180,7 +216,7 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
 .mini a:hover{background:#f6f8fc}
 .mini a span{color:var(--mute)}
 @media(max-width:560px){.dh{padding:14px 12px 8px 18px}.dh h3{font-size:1.4rem}.dbody{padding:4px 18px 24px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.duck,.tile .ic,.dot{animation:none}dialog[open]{animation:none}.cover>img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.av img.fb,.tile .ic,.dot{animation:none}dialog[open]{animation:none}.cover>img{transition:none}}
 </style>
 </head>
 <body>
@@ -214,7 +250,7 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
 
   <div class="center">
     <div class="bubble">hoş geldin!</div>
-    <img class="duck" src="assets/duck-logo.png" alt="Sena'nın ördek logosu">
+    <div class="av" data-av><img class="fb" src="assets/duck-logo.png" alt="Sena"></div>
     <p class="intro">Merhaba, ben Sena. Düşündüğüm şeyleri çalışan ürüne çeviren bir bilgisayar mühendisiyim. Kocaeli'deyim.</p>
   </div>
 
@@ -225,14 +261,25 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
 </section>
 
 <section class="sec about" id="about">
-  <p class="big two">Kocaeli Üniversitesi Bilgisayar Mühendisliği mezunuyum. <span>Mobil, web ve yapay zekâ projeleri geliştiriyorum. Düşündüğüm şeyleri mühendislikle birleştirip insanlara sunuyorum.</span></p>
+  <div class="aboutTop">
+    <div class="av" data-av><img class="fb" src="assets/duck-logo.png" alt="Sena"></div>
+    <p class="big two">Kocaeli Üniversitesi Bilgisayar Mühendisliği mezunuyum. <span>Mobil, web ve yapay zekâ projeleri geliştiriyorum. Düşündüğüm şeyleri mühendislikle birleştirip insanlara sunuyorum.</span></p>
+  </div>
+
+  <div class="story" id="story">
+    <div class="stick">
+      <p class="lbl">Yolculuğum</p>
+      <div class="av" data-av><img class="fb" src="assets/duck-logo.png" alt=""></div>
+      <div class="it l"><b>Yapay zekâ ve bilgisayarlı görü stajyeri <em>(2026)</em></b><span>@ DigiNova Bilişim</span></div>
+      <div class="it r" style="--x:60px"><b>Bilgisayar mühendisliği stajyeri <em>(2025)</em></b><span>@ Mitrona Elektronik</span></div>
+      <div class="it l" style="--x:90px"><b>Uzaktan yazılım stajyeri <em>(2024 – 2025)</em></b><span>@ Catch Soft</span></div>
+      <div class="it r"><b>Sosyal medya ekip lideri ve teknik ekip üyesi</b><span>@ Huawei Student Developers Kocaeli</span></div>
+      <div class="it l" style="--x:40px"><b>Bilgisayar Mühendisliği <em>(2022 – 2026)</em></b><span>@ Kocaeli Üniversitesi</span></div>
+      <div class="it r" style="--x:80px"><b>Taekwondo Milli Sporcusu</b><span>Spor</span></div>
+    </div>
+  </div>
 
   <div class="cards3">
-    <div class="box"><h3>Deneyim</h3>
-      <div class="row"><b>DigiNova Bilişim</b><small>Yapay zekâ ve bilgisayarlı görü stajyeri</small><i>Tem – Eyl 2026</i></div>
-      <div class="row"><b>Mitrona Elektronik</b><small>Borsa verisi için C++ paket ayrıştırıcı</small><i>Tem – Ağu 2025</i></div>
-      <div class="row"><b>Catch Soft</b><small>Spring Boot ve Vue ile ERP, e-fatura entegrasyonu</small><i>Oca 2024 – Ağu 2025</i></div>
-    </div>
     <div class="box"><h3>Eğitim</h3>
       <div class="row"><b>Kocaeli Üniversitesi</b><small>Bilgisayar Mühendisliği, lisans</small><i>2022 – 2026</i></div>
       <div class="row"><b>BTK Akademi</b><small>İleri Seviye Java Eğitimi</small><i>2026</i></div>
@@ -242,6 +289,9 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
       <div class="row"><b>Huawei Student Developers</b><small>Kocaeli. Sosyal medya ekip lideri ve teknik ekip üyesi</small></div>
       <div class="row"><b>Taekwondo Milli Sporcusu</b></div>
       <div class="row"><b><a href="https://medium.com/@ssenak0/what-if-your-object-tracker-could-tell-you-how-far-it-drifted-77b281a67354" rel="noopener">Medium yazısı</a></b><small>What If Your Object Tracker Could Tell You How Far It Drifted?</small><i>Ağu 2026</i></div>
+    </div>
+    <div class="box"><h3>Yetenekler</h3>
+      <div class="chips2"><span>Laravel</span><span>Spring Boot</span><span>TypeScript</span><span>Vue</span><span>Python</span><span>PyTorch</span><span>OpenCV</span><span>C++</span><span>Capacitor</span><span>Flutter</span><span>Swift</span><span>MySQL</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Claude Code</span><span>MCP</span></div>
     </div>
   </div>
 
@@ -253,7 +303,6 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}
       <li><b>Karar bende</b>Commit, yeni paket ve güvenlik kararlarını ben veririm.</li>
     </ol>
   </div>
-  <p class="stack">PHP/Laravel · Java/Spring Boot · TypeScript · Vue · Python · PyTorch · OpenCV · C++ · Capacitor · Flutter · Swift · MySQL · PostgreSQL · Redis · Docker · Claude Code · MCP</p>
 </section>
 
 <section class="sec works" id="works">
@@ -350,6 +399,18 @@ document.addEventListener('click',function(e){
 dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',function(){if(last&&last.focus)last.focus()});
 
+/* tile önizleme kartları */
+(function(){
+ var meta={dbh:["dbh-learn.jpg",0],tarif:["p-tarif_dolabi_phone.jpg",1],advent:["h/tum-hediyeler.jpg",0],borsa:["p-mitrona_project_pc.jpg",1],araba:["p-araba_simulator_phone.jpg",0],hastane:["p-hastane_sistemi_pc.jpg",1]};
+ document.querySelectorAll('.tile').forEach(function(t){
+  var id=t.getAttribute('data-p'),p=P[id],m=meta[id];if(!p||!m)return;
+  var short=p.x.split('. ')[0].replace(/\.$/,'');
+  var d=document.createElement('div');d.className='pv';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="pi'+(m[1]?' fit':'')+'" style="--c:'+(p.c||'#eef1f8')+'"><img src="assets/'+m[0]+'" alt="" loading="lazy"></div><div class="pt"><b style="font-weight:500">'+esc(p.t)+'</b><span>'+esc(p.k.split(' · ')[0])+'</span></div><p>'+esc(short)+'</p><small>Tıkla ve aç</small>';
+  t.appendChild(d);
+ });
+})();
+
 /* saat */
 var ck=document.getElementById('clock');
 function tick(){try{ck.textContent=new Intl.DateTimeFormat('tr-TR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).format(new Date())}catch(_){}}
@@ -361,6 +422,58 @@ if('IntersectionObserver' in window){
  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
  document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
 }
+
+/* avatar: imlece bakar (assets/avatar/ içindeki kareler varsa), yoksa hafifçe döner */
+(function(){
+ var avs=[].slice.call(document.querySelectorAll('[data-av]'));if(!avs.length)return;
+ var names=['c','l','r','u','d','ul','ur','dl','dr'],ok={},base='assets/avatar/';
+ var probe=new Image();
+ probe.onload=function(){
+  ok.c=true;
+  names.slice(1).forEach(function(n){var im=new Image();im.onload=function(){ok[n]=true};im.src=base+n+'.png'});
+  avs.forEach(function(a){a.classList.add('sp');var i=a.querySelector('img');i.classList.remove('fb');i.src=base+'c.png';i.alt='Sena'});
+ };
+ probe.src=base+'c.png';
+ var mx=innerWidth/2,my=innerHeight/2,rmq=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ window.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+ var cur=avs.map(function(){return{x:0,y:0,k:'c'}});
+ function pick(dx,dy,dist){
+  if(dist<.16)return 'c';
+  var a=Math.atan2(dy,dx)*180/Math.PI,k;
+  if(a>=-22.5&&a<22.5)k='r';else if(a>=22.5&&a<67.5)k='dr';else if(a>=67.5&&a<112.5)k='d';else if(a>=112.5&&a<157.5)k='dl';else if(a>=157.5||a<-157.5)k='l';else if(a>=-157.5&&a<-112.5)k='ul';else if(a>=-112.5&&a<-67.5)k='u';else k='ur';
+  if(ok[k])return k;
+  var h=(k.indexOf('l')>-1)?'l':(k.indexOf('r')>-1)?'r':k;
+  return ok[h]?h:(ok.c?'c':'c');
+ }
+ function loop(){
+  avs.forEach(function(a,i){
+   var r=a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+   var cx=r.left+r.width/2,cy=r.top+r.height/2,dx=(mx-cx),dy=(my-cy),n=Math.max(innerWidth,innerHeight)/2;
+   var nx=Math.max(-1,Math.min(1,dx/n)),ny=Math.max(-1,Math.min(1,dy/n)),c=cur[i];
+   c.x+=(nx-c.x)*.12;c.y+=(ny-c.y)*.12;
+   var img=a.querySelector('img');
+   if(!rmq)img.style.transform='perspective(700px) rotateY('+(c.x*14)+'deg) rotateX('+(-c.y*10)+'deg)';
+   if(a.classList.contains('sp')){var k=pick(dx,dy,Math.hypot(nx,ny));if(k!==c.k&&ok[k]){c.k=k;img.src=base+k+'.png'}}
+  });
+  requestAnimationFrame(loop);
+ }
+ if(!rmq)requestAnimationFrame(loop);
+})();
+
+/* deneyim akışı: kaydırdıkça avatarın çevresinden geçer */
+(function(){
+ var story=document.getElementById('story');if(!story)return;
+ var its=[].slice.call(story.querySelectorAll('.it')),n=its.length,wide=window.matchMedia('(min-width:1001px)'),tk=false;
+ function upd(){
+  tk=false;
+  if(!wide.matches)return;
+  var vh=innerHeight,top=story.getBoundingClientRect().top,total=story.offsetHeight-vh;
+  var p=Math.max(0,Math.min(1,-top/total)),travel=vh*(1+(n-1)*.3)+vh*.25;
+  its.forEach(function(it,i){it.style.transform='translateY('+(vh*(1+i*.3)-p*travel)+'px)'});
+ }
+ function req(){if(!tk){tk=true;requestAnimationFrame(upd)}}
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+})();
 
 /* hafif imleç paralaksı (yalnızca geniş ekran, hareket tercihi açıksa) */
 var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
